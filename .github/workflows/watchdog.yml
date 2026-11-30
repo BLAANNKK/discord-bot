@@ -1,0 +1,33 @@
+name: Bot Watchdog
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: bot-watchdog
+  cancel-in-progress: true
+
+jobs:
+  watchdog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Start the bot if no run is active
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          active=$(gh run list --workflow bot.yml --limit 30 --json status --jq '[.[] | select(.status=="in_progress" or .status=="queued" or .status=="pending" or .status=="waiting" or .status=="requested")] | length')
+          echo "Active or waiting bot runs: $active"
+          if [ "$active" -eq 0 ]; then
+            echo "Nothing is running, starting the bot."
+            gh workflow run bot.yml --ref main -f attempt=0
+          else
+            echo "Bot is up, nothing to do."
+          fi

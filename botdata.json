@@ -86,7 +86,8 @@
   "disabledOwnerMsg": [],
   "disabledLevelUp": [
     "1472162315414536332",
-    "1048053656035020911"
+    "1048053656035020911",
+    "1510645922604781821"
   ],
   "levelUpConfig": [
     [
@@ -99,6 +100,14 @@
     ],
     [
       "1048053656035020911",
+      {
+        "enabled": false,
+        "ping": true,
+        "channelId": null
+      }
+    ],
+    [
+      "1510645922604781821",
       {
         "enabled": false,
         "ping": true,
@@ -170,7 +179,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 58,
+        "xp": 64,
         "level": 2,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -434,7 +443,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 19,
+        "xp": 25,
         "level": 1,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -626,7 +635,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 27,
+        "xp": 40,
         "level": 1,
         "lastWorkTime": 0,
         "lastBegTime": 0,

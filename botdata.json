@@ -122,7 +122,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 104,
+        "xp": 115,
         "level": 2,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -146,7 +146,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 66,
+        "xp": 80,
         "level": 4,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -170,7 +170,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 34,
+        "xp": 40,
         "level": 2,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -218,7 +218,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 37,
+        "xp": 43,
         "level": 1,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -458,7 +458,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 13,
+        "xp": 20,
         "level": 1,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -616,14 +616,14 @@
     [
       "1082452773787942922",
       {
-        "points": 50,
+        "points": -50,
         "name": "hawkshadow74"
       }
     ],
     [
       "1254388539890860083",
       {
-        "points": -250,
+        "points": -350,
         "name": "b_l_a_n_n_n_k"
       }
     ],
@@ -640,6 +640,13 @@
         "points": -90,
         "name": "boomboy0867_34942"
       }
+    ],
+    [
+      "1249749087465766993",
+      {
+        "points": 1,
+        "name": "zuzu.num1"
+      }
     ]
   ],
   "kittyDaily": [
@@ -647,21 +654,21 @@
       "969280648667889764",
       {
         "day": "2026-12-01",
-        "used": 260
+        "used": 261
       }
     ],
     [
       "1082452773787942922",
       {
         "day": "2026-12-01",
-        "used": 150
+        "used": 250
       }
     ],
     [
       "1254388539890860083",
       {
         "day": "2026-12-01",
-        "used": 100
+        "used": 200
       }
     ]
   ],

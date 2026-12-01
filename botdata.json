@@ -131,7 +131,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 29,
+        "xp": 36,
         "level": 3,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -1043,7 +1043,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 14,
+        "xp": 35,
         "level": 1,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -1201,6 +1201,18 @@
       "1254388539890860083",
       {
         "name": "BLANNNK",
+        "played": 1,
+        "won": 0,
+        "streak": 0,
+        "bestStreak": 0,
+        "best": {},
+        "dailyWins": 0
+      }
+    ],
+    [
+      "1529301472309678288",
+      {
+        "name": "Kara",
         "played": 1,
         "won": 0,
         "streak": 0,

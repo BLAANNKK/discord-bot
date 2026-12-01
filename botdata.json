@@ -122,7 +122,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 77,
+        "xp": 87,
         "level": 2,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -170,8 +170,8 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 40,
-        "level": 1,
+        "xp": 2,
+        "level": 2,
         "lastWorkTime": 0,
         "lastBegTime": 0,
         "lastCrimeTime": 0,
@@ -619,6 +619,13 @@
         "points": 50,
         "name": "hawkshadow74"
       }
+    ],
+    [
+      "1254388539890860083",
+      {
+        "points": -100,
+        "name": "b_l_a_n_n_n_k"
+      }
     ]
   ],
   "kittyDaily": [
@@ -626,7 +633,7 @@
       "969280648667889764",
       {
         "day": "2026-12-01",
-        "used": 50
+        "used": 150
       }
     ]
   ],

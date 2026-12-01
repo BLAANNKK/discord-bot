@@ -207,7 +207,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 2,
+        "xp": 22,
         "level": 4,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -255,7 +255,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 95,
+        "xp": 119,
         "level": 2,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -1294,7 +1294,16 @@
   "deactivateToggleConfig": [],
   "banSyncLinks": [],
   "extraChannelsConfig": [],
-  "announcementSyncChannels": [],
+  "announcementSyncChannels": [
+    [
+      "1517219624616202330",
+      "1572291695570190398"
+    ],
+    [
+      "1572291695570190398",
+      "1517219624616202330"
+    ]
+  ],
   "announcementSyncRoles": [],
   "limitedRoles": [],
   "kittyPoints": [

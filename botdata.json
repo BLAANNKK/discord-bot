@@ -146,7 +146,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 51,
+        "xp": 66,
         "level": 4,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -170,7 +170,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 25,
+        "xp": 34,
         "level": 2,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -218,7 +218,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 23,
+        "xp": 37,
         "level": 1,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -623,7 +623,7 @@
     [
       "1254388539890860083",
       {
-        "points": -100,
+        "points": -250,
         "name": "b_l_a_n_n_n_k"
       }
     ],
@@ -633,6 +633,13 @@
         "points": 100,
         "name": "karakittymrrp"
       }
+    ],
+    [
+      "1391972162285604966",
+      {
+        "points": -90,
+        "name": "boomboy0867_34942"
+      }
     ]
   ],
   "kittyDaily": [
@@ -640,11 +647,18 @@
       "969280648667889764",
       {
         "day": "2026-12-01",
-        "used": 150
+        "used": 260
       }
     ],
     [
       "1082452773787942922",
+      {
+        "day": "2026-12-01",
+        "used": 150
+      }
+    ],
+    [
+      "1254388539890860083",
       {
         "day": "2026-12-01",
         "used": 100

@@ -84,8 +84,28 @@
   "reactionRoles": [],
   "dropdownRoleSets": [],
   "disabledOwnerMsg": [],
-  "disabledLevelUp": [],
-  "levelUpConfig": [],
+  "disabledLevelUp": [
+    "1472162315414536332",
+    "1048053656035020911"
+  ],
+  "levelUpConfig": [
+    [
+      "1472162315414536332",
+      {
+        "enabled": false,
+        "ping": true,
+        "channelId": null
+      }
+    ],
+    [
+      "1048053656035020911",
+      {
+        "enabled": false,
+        "ping": true,
+        "channelId": null
+      }
+    ]
+  ],
   "ytConfig": [],
   "countingChannels": [],
   "userInstalls": [],
@@ -390,7 +410,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 27,
+        "xp": 38,
         "level": 2,
         "lastWorkTime": 0,
         "lastBegTime": 0,

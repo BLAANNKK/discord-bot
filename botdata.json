@@ -1032,6 +1032,30 @@
         "forceMarried": false,
         "uploadedImages": []
       }
+    ],
+    [
+      "1529301472309678288",
+      {
+        "username": "karakittymrrp",
+        "wins": 0,
+        "gamesPlayed": 0,
+        "coins": 0,
+        "dailyStreak": 0,
+        "bestStreak": 0,
+        "lastDailyDate": "",
+        "xp": 14,
+        "level": 1,
+        "lastWorkTime": 0,
+        "lastBegTime": 0,
+        "lastCrimeTime": 0,
+        "lastRobTime": 0,
+        "inventory": [],
+        "marriedTo": null,
+        "pendingProposal": null,
+        "imagesUploaded": 0,
+        "forceMarried": false,
+        "uploadedImages": []
+      }
     ]
   ],
   "activeEffects": [],
@@ -1064,7 +1088,7 @@
     [
       "1254388539890860083",
       {
-        "points": -750,
+        "points": -850,
         "name": "b_l_a_n_n_n_k"
       }
     ],
@@ -1138,6 +1162,13 @@
       {
         "day": "2026-12-01",
         "used": 500
+      }
+    ],
+    [
+      "1529301472309678288",
+      {
+        "day": "2026-12-01",
+        "used": 100
       }
     ]
   ],

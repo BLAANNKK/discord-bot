@@ -1071,7 +1071,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 164,
+        "xp": 177,
         "level": 4,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -1191,7 +1191,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 91,
+        "xp": 99,
         "level": 2,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -1431,7 +1431,7 @@
     [
       "230741545521905664",
       {
-        "points": -50,
+        "points": -49,
         "name": "sirmemelessthethird"
       }
     ]
@@ -1441,7 +1441,7 @@
       "969280648667889764",
       {
         "day": "2026-12-01",
-        "used": 471
+        "used": 472
       }
     ],
     [

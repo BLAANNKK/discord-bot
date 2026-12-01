@@ -125,7 +125,17 @@
     ]
   ],
   "ytConfig": [],
-  "countingChannels": [],
+  "countingChannels": [
+    [
+      "1515972755424673902",
+      {
+        "guildId": "1048053656035020911",
+        "count": 1,
+        "lastUserId": "969280648667889764",
+        "highScore": 1
+      }
+    ]
+  ],
   "userInstalls": [],
   "featureBlacklist": [],
   "tempOwnerGrants": [],
@@ -164,7 +174,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 11,
+        "xp": 18,
         "level": 5,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -188,7 +198,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 106,
+        "xp": 121,
         "level": 3,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -1052,7 +1062,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 41,
+        "xp": 48,
         "level": 3,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -1403,16 +1413,16 @@
       "h": 9,
       "mines": 10,
       "mineMap": "100001000001001000001100000000000000000000000000000011000001000000100000000000000",
-      "state": "000000111110000111110011111111111111111111111111111100111110000111000000111000000",
+      "state": "211112111112112111112211111111111111111111111111111100111110000111000000111000000",
       "cursor": {
-        "x": 4,
-        "y": 4
+        "x": 0,
+        "y": 0
       },
       "startedAt": 1796159523985,
       "hints": 0,
-      "moves": 1,
+      "moves": 33,
       "assisted": false,
-      "lastActive": 1796159523984,
+      "lastActive": 1796159635385,
       "seedKey": null
     }
   ],

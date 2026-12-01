@@ -155,7 +155,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 365,
+        "xp": 379,
         "level": 4,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -179,7 +179,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 122,
+        "xp": 137,
         "level": 2,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -227,7 +227,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 24,
+        "xp": 31,
         "level": 2,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -899,7 +899,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 78,
+        "xp": 85,
         "level": 2,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -1043,7 +1043,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 39,
+        "xp": 47,
         "level": 2,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -1184,7 +1184,7 @@
     [
       "1254388539890860083",
       {
-        "points": -1150,
+        "points": -750,
         "name": "b_l_a_n_n_n_k"
       }
     ],
@@ -1278,7 +1278,7 @@
       "1213866609362604194",
       {
         "day": "2026-12-01",
-        "used": 100
+        "used": 500
       }
     ]
   ],
@@ -1287,7 +1287,7 @@
       "969280648667889764",
       {
         "name": "Royal V-",
-        "played": 1,
+        "played": 2,
         "won": 0,
         "streak": 0,
         "bestStreak": 0,

@@ -122,7 +122,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 123,
+        "xp": 137,
         "level": 2,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -146,7 +146,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 95,
+        "xp": 109,
         "level": 4,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -170,7 +170,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 40,
+        "xp": 47,
         "level": 2,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -218,7 +218,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 5,
+        "xp": 10,
         "level": 2,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -623,7 +623,7 @@
     [
       "1254388539890860083",
       {
-        "points": -450,
+        "points": -550,
         "name": "b_l_a_n_n_n_k"
       }
     ],
@@ -637,7 +637,7 @@
     [
       "1391972162285604966",
       {
-        "points": -190,
+        "points": -391,
         "name": "boomboy0867_34942"
       }
     ],
@@ -668,18 +668,25 @@
       "1082452773787942922",
       {
         "day": "2026-12-01",
-        "used": 250
+        "used": 251
       }
     ],
     [
       "1254388539890860083",
       {
         "day": "2026-12-01",
-        "used": 400
+        "used": 500
       }
     ],
     [
       "1249749087465766993",
+      {
+        "day": "2026-12-01",
+        "used": 200
+      }
+    ],
+    [
+      "1391972162285604966",
       {
         "day": "2026-12-01",
         "used": 100

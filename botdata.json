@@ -183,7 +183,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 484,
+        "xp": 489,
         "level": 5,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -1215,7 +1215,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 91,
+        "xp": 105,
         "level": 2,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -2031,7 +2031,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 24,
+        "xp": 44,
         "level": 1,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -2257,7 +2257,7 @@
     [
       "1213866609362604194",
       {
-        "points": 250,
+        "points": 350,
         "name": "krow.exx"
       }
     ],
@@ -2273,6 +2273,13 @@
       {
         "points": -49,
         "name": "sirmemelessthethird"
+      }
+    ],
+    [
+      "760031383598530630",
+      {
+        "points": -100,
+        "name": "hengtism"
       }
     ]
   ],
@@ -2294,8 +2301,8 @@
     [
       "1254388539890860083",
       {
-        "day": "2026-12-01",
-        "used": 500
+        "day": "2026-12-02",
+        "used": 200
       }
     ],
     [

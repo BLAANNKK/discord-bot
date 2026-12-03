@@ -139,9 +139,9 @@
       "1515972755424673902",
       {
         "guildId": "1048053656035020911",
-        "count": 26,
+        "count": 28,
         "lastUserId": "1528529543923499039",
-        "highScore": 26
+        "highScore": 28
       }
     ]
   ],
@@ -159,7 +159,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 191,
+        "xp": 202,
         "level": 3,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -711,7 +711,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 53,
+        "xp": 65,
         "level": 2,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -2752,6 +2752,30 @@
         "bestStreak": 0,
         "lastDailyDate": "",
         "xp": 15,
+        "level": 1,
+        "lastWorkTime": 0,
+        "lastBegTime": 0,
+        "lastCrimeTime": 0,
+        "lastRobTime": 0,
+        "inventory": [],
+        "marriedTo": null,
+        "pendingProposal": null,
+        "imagesUploaded": 0,
+        "forceMarried": false,
+        "uploadedImages": []
+      }
+    ],
+    [
+      "1267494639209025541",
+      {
+        "username": "tsbegamings45",
+        "wins": 0,
+        "gamesPlayed": 0,
+        "coins": 0,
+        "dailyStreak": 0,
+        "bestStreak": 0,
+        "lastDailyDate": "",
+        "xp": 10,
         "level": 1,
         "lastWorkTime": 0,
         "lastBegTime": 0,

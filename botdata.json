@@ -2024,10 +2024,10 @@
     [
       "1267422732472291352",
       {
-        "username": "fruitygim",
+        "username": "scripted",
         "wins": 0,
         "gamesPlayed": 0,
-        "coins": 0,
+        "coins": 30,
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
@@ -3293,6 +3293,20 @@
         "best": {},
         "dailyWins": 0
       }
+    ],
+    [
+      "1267422732472291352",
+      {
+        "name": "scripted",
+        "played": 1,
+        "won": 1,
+        "streak": 1,
+        "bestStreak": 1,
+        "best": {
+          "beginner": 199092
+        },
+        "dailyWins": 0
+      }
     ]
   ],
   "minesweeperDaily": {
@@ -3321,32 +3335,7 @@
       }
     }
   },
-  "minesweeperGames": [
-    {
-      "id": "mx83y0l1tl",
-      "userId": "1267422732472291352",
-      "name": "scripted",
-      "guildId": "1440773513060290763",
-      "channelId": "1440780168191807599",
-      "messageId": "1578171387787477124",
-      "mode": "beginner",
-      "w": 9,
-      "h": 9,
-      "mines": 10,
-      "mineMap": "010000010100010001000000000000000000000000010000000000001000000001100010000000000",
-      "state": "000011100011121112111111111111111111111111101111111111110111111110011101111111111",
-      "cursor": {
-        "x": 5,
-        "y": 1
-      },
-      "startedAt": 1796335791030,
-      "hints": 0,
-      "moves": 41,
-      "assisted": false,
-      "lastActive": 1796335939569,
-      "seedKey": null
-    }
-  ],
+  "minesweeperGames": [],
   "memers": [
     "1419803002771865722",
     "1259223683826712729",

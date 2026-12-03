@@ -1263,6 +1263,12 @@ const kittyPoints = new Map();
 const kittyDaily = new Map();
 const KITTY_DAILY_LIMIT = 500;
 const KITTY_IMAGE_WIDTH = { 1: 200, 10: 320, 50: 480, 100: 640 };
+const KITTY_TIERS = [100, 50, 10, 1];
+const SERVER_OWNER_ADD_LIMIT = 25;
+function kittyTier(amount){ return KITTY_TIERS.find(t => amount >= t) || 1; }
+function isKittyUnlimited(userId, guildId){
+  return OWNER_IDS.includes(userId) || hasTempOwnerFeature(userId, "kitty_unlimited", guildId);
+}
 const kittyImageCache = new Map();
 let kittyListing = { at: 0, files: [] };
 function kittyDayKey(){ return new Date().toISOString().slice(0, 10); }
@@ -1331,6 +1337,14 @@ function msFmtTime(ms){
 }
 function msElapsed(g){ return g.startedAt ? (g.endedAt || Date.now()) - g.startedAt : 0; }
 function msColLabel(x){ return String.fromCharCode(65 + x); }
+const MS_GRID_W = 5;
+const MS_GRID_H = 3;
+function msGrid(g){
+  if(!g.grid) g.grid = { on: false, flag: false, ox: 0, oy: 0 };
+  g.grid.ox = Math.max(0, Math.min(g.grid.ox, Math.max(0, g.w - MS_GRID_W)));
+  g.grid.oy = Math.max(0, Math.min(g.grid.oy, Math.max(0, g.h - MS_GRID_H)));
+  return g.grid;
+}
 function msNeighbors(g, i){
   const x = i % g.w, y = (i - x) / g.w, out = [];
   for(let dy = -1; dy <= 1; dy++) for(let dx = -1; dx <= 1; dx++){
@@ -1524,6 +1538,9 @@ async function msRender(g){
   const left = won ? 0 : g.mines - flags;
   const secs = Math.floor(msElapsed(g) / 1000);
   const fs = Math.round(c * 0.62);
+  const gv = msGrid(g);
+  const gridOn = playing && gv.on;
+  const lf = Math.max(9, Math.round(c * 0.3));
   const p = [];
   p.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`);
   p.push(`<rect width="${W}" height="${H}" rx="20" fill="#1e1f22"/>`);
@@ -1534,11 +1551,11 @@ async function msRender(g){
   p.push(`<text x="${W - 74}" y="53" font-family="${MS_MONO}" font-size="30" font-weight="700" text-anchor="middle" fill="#ff4d4d">${msLed(Math.min(secs, 999))}</text>`);
   p.push(msFaceSvg(W / 2, 42, g.status));
   for(let x = 0; x < g.w; x++){
-    const hot = playing && x === g.cursor.x;
+    const hot = gridOn ? (x >= gv.ox && x < gv.ox + MS_GRID_W) : (playing && x === g.cursor.x);
     p.push(`<text x="${ox + x * c + c / 2}" y="${headH + 19}" font-family="${MS_FONT}" font-size="14" font-weight="700" text-anchor="middle" fill="${hot ? "#ffeb3b" : "#9aa0a6"}">${msColLabel(x)}</text>`);
   }
   for(let y = 0; y < g.h; y++){
-    const hot = playing && y === g.cursor.y;
+    const hot = gridOn ? (y >= gv.oy && y < gv.oy + MS_GRID_H) : (playing && y === g.cursor.y);
     p.push(`<text x="${ox - 10}" y="${oy + y * c + c / 2 + 5}" font-family="${MS_FONT}" font-size="14" font-weight="700" text-anchor="end" fill="${hot ? "#ffeb3b" : "#9aa0a6"}">${y + 1}</text>`);
   }
   p.push(`<clipPath id="bclip"><rect x="${ox}" y="${oy}" width="${bw}" height="${bh}" rx="12"/></clipPath><g clip-path="url(#bclip)">`);
@@ -1551,6 +1568,9 @@ async function msRender(g){
     let bg = revealed ? (alt ? "#d7b899" : "#e5c29f") : (alt ? "#a2d149" : "#aad751");
     if(i === g.boom) bg = "#e53935";
     p.push(`<rect x="${X}" y="${Y}" width="${c}" height="${c}" fill="${bg}"/>`);
+    if(gridOn && st === 0){
+      p.push(`<text x="${X + c / 2}" y="${Y + c / 2 + lf * 0.35}" font-family="${MS_FONT}" font-size="${lf}" font-weight="700" text-anchor="middle" fill="#4f6b17" opacity="0.85">${msColLabel(x)}${y + 1}</text>`);
+    }
     if(revealed && !mine && g.counts && g.counts[i] > 0){
       p.push(`<text x="${X + c / 2}" y="${Y + c / 2 + fs * 0.35}" font-family="${MS_FONT}" font-size="${fs}" font-weight="700" text-anchor="middle" fill="${MS_NUM_COLORS[g.counts[i]]}">${g.counts[i]}</text>`);
     }
@@ -1558,17 +1578,62 @@ async function msRender(g){
     if(wrongFlag) p.push(`<path d="M${X + c * 0.2} ${Y + c * 0.2} L${X + c * 0.8} ${Y + c * 0.8} M${X + c * 0.8} ${Y + c * 0.2} L${X + c * 0.2} ${Y + c * 0.8}" stroke="#b71c1c" stroke-width="${Math.max(3, c * 0.09)}" stroke-linecap="round"/>`);
     if(showMine || i === g.boom) p.push(msMineSvg(X, Y, c));
   }
-  if(playing){
+  if(playing && !gridOn){
     p.push(`<rect x="${ox}" y="${oy + g.cursor.y * c}" width="${bw}" height="${c}" fill="#ffeb3b" opacity="0.16"/>`);
     p.push(`<rect x="${ox + g.cursor.x * c}" y="${oy}" width="${c}" height="${bh}" fill="#ffeb3b" opacity="0.16"/>`);
   }
   p.push(`</g>`);
-  if(playing) p.push(`<rect x="${ox + g.cursor.x * c + 1.5}" y="${oy + g.cursor.y * c + 1.5}" width="${c - 3}" height="${c - 3}" rx="5" fill="none" stroke="#ffeb3b" stroke-width="3"/>`);
+  if(gridOn) p.push(`<rect x="${ox + gv.ox * c + 1.5}" y="${oy + gv.oy * c + 1.5}" width="${MS_GRID_W * c - 3}" height="${MS_GRID_H * c - 3}" rx="8" fill="none" stroke="${gv.flag ? "#ff5252" : "#ffeb3b"}" stroke-width="3"/>`);
+  if(playing && !gridOn) p.push(`<rect x="${ox + g.cursor.x * c + 1.5}" y="${oy + g.cursor.y * c + 1.5}" width="${c - 3}" height="${c - 3}" rx="5" fill="none" stroke="#ffeb3b" stroke-width="3"/>`);
   p.push(`</svg>`);
   return sharp(Buffer.from(p.join("")), { density: 144 }).png({ compressionLevel: 8 }).toBuffer();
 }
 
 // ── Minesweeper message ──────────────────────────────────────────────────────
+function msGridComponents(g){
+  const id = g.id;
+  const gv = msGrid(g);
+  const rows = [];
+  for(let dy = 0; dy < MS_GRID_H; dy++){
+    const row = new MessageActionRow();
+    for(let dx = 0; dx < MS_GRID_W; dx++){
+      const x = gv.ox + dx, y = gv.oy + dy, i = y * g.w + x;
+      const st = g.state[i];
+      const coord = `${msColLabel(x)}${y + 1}`;
+      const b = new MessageButton().setCustomId(`msx_t_${id}_${x}_${y}`);
+      if(st === 1){
+        const n = g.counts ? g.counts[i] : 0;
+        b.setLabel(n > 0 ? String(n) : "·").setStyle("SECONDARY").setDisabled(n === 0 || gv.flag);
+      } else if(st === 2){
+        b.setLabel(coord).setEmoji("🚩").setStyle("DANGER");
+      } else {
+        b.setLabel(coord).setStyle("PRIMARY");
+      }
+      row.addComponents(b);
+    }
+    rows.push(row);
+  }
+  const btn = (action, label, style, emoji, disabled) => {
+    const b = new MessageButton().setCustomId(`msx_${action}_${id}`).setStyle(style);
+    if(label) b.setLabel(label);
+    if(emoji) b.setEmoji(emoji);
+    if(disabled) b.setDisabled(true);
+    return b;
+  };
+  rows.push(new MessageActionRow().addComponents(
+    btn("gleft", "◀", "SECONDARY", null, gv.ox <= 0),
+    btn("gup", "▲", "SECONDARY", null, gv.oy <= 0),
+    btn("gdown", "▼", "SECONDARY", null, gv.oy + MS_GRID_H >= g.h),
+    btn("gright", "▶", "SECONDARY", null, gv.ox + MS_GRID_W >= g.w),
+    btn("gflag", gv.flag ? "Flag: ON" : "Flag: OFF", gv.flag ? "DANGER" : "SECONDARY", "🚩"),
+  ));
+  rows.push(new MessageActionRow().addComponents(
+    btn("gclassic", "Classic", "SECONDARY", "🎛️"),
+    btn("hint", "Hint", "SECONDARY", "💡"),
+    btn("quit", "Quit", "DANGER", "🏳️"),
+  ));
+  return rows;
+}
 function msComponents(g){
   const id = g.id;
   if(g.status !== "playing"){
@@ -1580,6 +1645,7 @@ function msComponents(g){
     );
     return [row];
   }
+  if(msGrid(g).on) return msGridComponents(g);
   const colMenu = new MessageSelectMenu().setCustomId(`msx_col_${id}`).setPlaceholder("Column")
     .setOptions(Array.from({ length: g.w }, (_, x) => ({ label: msColLabel(x), value: String(x), default: x === g.cursor.x })));
   const rowMenu = new MessageSelectMenu().setCustomId(`msx_row_${id}`).setPlaceholder("Row")
@@ -1594,7 +1660,7 @@ function msComponents(g){
     new MessageActionRow().addComponents(colMenu),
     new MessageActionRow().addComponents(rowMenu),
     new MessageActionRow().addComponents(btn("left", "◀", "SECONDARY"), btn("up", "▲", "SECONDARY"), btn("down", "▼", "SECONDARY"), btn("right", "▶", "SECONDARY"), btn("reveal", "Reveal", "SUCCESS", "⛏️")),
-    new MessageActionRow().addComponents(btn("flag", "Flag", "PRIMARY", "🚩"), btn("chord", "Chord", "SECONDARY", "🧩"), btn("hint", "Hint", "SECONDARY", "💡"), btn("quit", "Quit", "DANGER", "🏳️")),
+    new MessageActionRow().addComponents(btn("flag", "Flag", "PRIMARY", "🚩"), btn("chord", "Chord", "SECONDARY", "🧩"), btn("hint", "Hint", "SECONDARY", "💡"), btn("quit", "Quit", "DANGER", "🏳️"), btn("grid", "Grid", "PRIMARY", "🔲")),
   ];
 }
 async function msMessage(g, summary){
@@ -1607,7 +1673,13 @@ async function msMessage(g, summary){
   let desc, color;
   if(g.status === "playing"){
     color = 0x5865F2;
-    desc = `**Cursor:** ${cell}  •  **Flags:** ${flags}/${g.mines}\nPick a column and a row, then ⛏️ Reveal or 🚩 Flag.`;
+    const gv = msGrid(g);
+    if(gv.on){
+      const last = `${msColLabel(gv.ox + MS_GRID_W - 1)}${gv.oy + MS_GRID_H}`;
+      desc = `**Grid mode:** ${gv.flag ? "🚩 Flag" : "⛏️ Reveal"}  •  **Flags:** ${flags}/${g.mines}\n**Window:** ${msColLabel(gv.ox)}${gv.oy + 1} to ${last}\nTap a tile to ${gv.flag ? "flag it" : "reveal it, or tap an open number to chord"}. Use the arrows to move the window.`;
+    } else {
+      desc = `**Cursor:** ${cell}  •  **Flags:** ${flags}/${g.mines}\nPick a column and a row, then ⛏️ Reveal or 🚩 Flag.`;
+    }
   } else if(g.status === "won"){
     color = 0x57F287;
     desc = `🎉 **Cleared in ${msFmtTime(summary.elapsed)}!**`;
@@ -2418,49 +2490,90 @@ function ssBuildSettingsPanel(guild,cfg){
   const row3 = new MessageActionRow().addComponents(new MessageButton().setCustomId("ss_back").setLabel("← Back").setStyle("SECONDARY"));
   return {content, components:[row1,row2,row3]};
 }
+function isBotOwner(userId){ return OWNER_IDS.includes(userId); }
 const tempOwnerGrants = new Map();
-function hasTempOwnerAccess(userId, commandName){
-  const grant = tempOwnerGrants.get(userId);
-  if(!grant) return false;
-  if(grant.expiresAt !== null && Date.now() > grant.expiresAt){ tempOwnerGrants.delete(userId); return false; }
-  return grant.commands.has("all") || grant.commands.has(commandName);
-}
-function hasTempOwnerFeature(userId, featureName){
-  const grant = tempOwnerGrants.get(userId);
-  if(!grant) return false;
-  if(grant.expiresAt !== null && Date.now() > grant.expiresAt){ tempOwnerGrants.delete(userId); return false; }
-  return grant.features && grant.features.has(featureName);
-}
-function isEffectiveOwner(userId, commandName){
-  return OWNER_IDS.includes(userId) || hasTempOwnerAccess(userId, commandName);
-}
-
-// ── Server-owner-usable commands ─────────────────────────────────────────────
+const serverOwnerAdds = new Map();
+const quoteBackfillDone = new Set();
+let globalQuoteFolder = "quotes2";
+let quoteBackfillRunning = false;
 const SERVER_OWNER_CMDS = new Set([
   "fakemessage","fakequote","refreshcmds","shadowdelete","clankerify","impersonation",
   "forcemarry","forcedivorce","echo","paranoia",
   "quotesetup","requestedquotes","deletedquotes","globaltoggle","quotemoderator",
   "sotd","sotd-playlist","bansync","deactivatetoggle",
 ]);
-function isGuildOwner(guildId, userId){
-  if(OWNER_IDS.includes(userId)) return true; // RoyalBot owners bypass every server-owner-only check, everywhere this is used
+const BOT_OWNER_GRANTABLE_CMDS = [
+  "servers","dmconfig","leaveserver","restart","botstats","setstatus","adminconfig",
+  "thecount","send","blacklist","theremnant","jarvisenhance","requester","deleter",
+  "emojisteal","announcementsync","managememers","quotemanage","quotelist","quotedelete",
+  "kittyowner","ghubfolder",
+];
+const SERVER_OWNER_GRANTABLE_CMDS = [...SERVER_OWNER_CMDS];
+function tempGrantKey(userId, guildId){ return guildId ? `${userId}:${guildId}` : userId; }
+function liveTempGrant(key){
+  const grant = tempOwnerGrants.get(key);
+  if(!grant) return null;
+  if(grant.expiresAt !== null && Date.now() > grant.expiresAt){ tempOwnerGrants.delete(key); return null; }
+  return grant;
+}
+function tempGrantsFor(userId, guildId){
+  const found = [];
+  const everywhere = liveTempGrant(tempGrantKey(userId, null));
+  if(everywhere) found.push(everywhere);
+  if(guildId){
+    const scoped = liveTempGrant(tempGrantKey(userId, guildId));
+    if(scoped) found.push(scoped);
+  }
+  return found;
+}
+function hasTempOwnerAccess(userId, commandName, guildId){
+  if(isBotOwner(userId)) return true;
+  if(commandName === "tempowner" || commandName === "serverowner") return false;
+  return tempGrantsFor(userId, guildId).some(g => g.commands.has("all") || g.commands.has(commandName));
+}
+function hasTempOwnerFeature(userId, featureName, guildId){
+  if(isBotOwner(userId)) return true;
+  return tempGrantsFor(userId, guildId).some(g => g.features && g.features.has(featureName));
+}
+function isEffectiveOwner(userId, commandName, guildId){
+  return isBotOwner(userId) || hasTempOwnerAccess(userId, commandName, guildId);
+}
+function isTrueGuildOwner(guildId, userId){
+  if(isBotOwner(userId)) return true;
   const g = guildId ? client.guilds.cache.get(guildId) : null;
   return !!g && g.ownerId === userId;
 }
+function isAddedServerOwner(guildId, userId){
+  const list = serverOwnerAdds.get(guildId);
+  return !!list && list.includes(userId);
+}
+function isGuildOwner(guildId, userId){
+  if(OWNER_IDS.includes(userId)) return true;
+  if(isTrueGuildOwner(guildId, userId) || isAddedServerOwner(guildId, userId)) return true;
+  return hasTempOwnerFeature(userId, "server_owner", guildId);
+}
 function canUseOwnerCmd(interaction, commandName){
-  if(isEffectiveOwner(interaction.user.id, commandName)) return true;
+  if(OWNER_IDS.includes(interaction.user.id)) return true;
+  if(isEffectiveOwner(interaction.user.id, commandName, interaction.guildId)) return true;
   if(SERVER_OWNER_CMDS.has(commandName) && interaction.guildId && isGuildOwner(interaction.guildId, interaction.user.id)) return true;
   return false;
 }
 
 // ── /tempowner: interactive picker ─────────────────────────────────────────
-const GRANTABLE_OWNER_CMDS = ["servers","fakemessage","fakequote","dmconfig","leaveserver","restart","refreshcmds","botstats","setstatus","adminconfig","shadowdelete","clankerify","impersonation","thecount","send","forcemarry","forcedivorce","echo","paranoia","theremnant","jarvisenhance"];
+const TEMPOWNER_VIEWS = [
+  { id:"bot",    label:"Bot owner commands",    emoji:"🤖" },
+  { id:"server", label:"Server owner commands", emoji:"🏠" },
+  { id:"feat",   label:"Features",              emoji:"✨" },
+];
 const GRANTABLE_OWNER_FEATURES = [
-  { id:"quote_review", label:"Quote Review: accept/deny submissions" },
+  { id:"quote_review", label:"Quote Review: accept/deny global submissions" },
+  { id:"server_quote_review", label:"Server Quote Review: accept/deny a server's submissions" },
   { id:"reaction_bomb", label:"Reaction Bomb: right click message context command" },
   { id:"clank_this", label:"Clank This: right click message context command" },
   { id:"expose", label:"Expose: right click message context command" },
   { id:"quote_manager", label:"Quote Manager: browse & delete quote images" },
+  { id:"kitty_unlimited", label:"Kitty Points: infinite give and take" },
+  { id:"server_owner", label:"Server Owner: every server owner button, menu and panel" },
 ];
 const TEMPOWNER_DURATIONS = [
   { label:"15 minutes",  value:"15" },
@@ -2472,61 +2585,95 @@ const TEMPOWNER_DURATIONS = [
 ];
 const tempOwnerBuilders = new Map();
 
+function tempViewItems(view){
+  if(view === "bot") return BOT_OWNER_GRANTABLE_CMDS.map(c => ({ value:c, label:`/${c}` }));
+  if(view === "server") return SERVER_OWNER_GRANTABLE_CMDS.map(c => ({ value:c, label:`/${c}` }));
+  return GRANTABLE_OWNER_FEATURES.map(f => ({ value:f.id, label:f.label.slice(0, 100) }));
+}
+function tempScopeText(guildId){
+  if(!guildId) return "🌍 All servers";
+  const g = client.guilds.cache.get(guildId);
+  return `🏠 ${g ? g.name : "Server"} (\`${guildId}\`)`;
+}
+function tempFeatText(set){
+  return set && set.size ? [...set].map(f => GRANTABLE_OWNER_FEATURES.find(x => x.id === f)?.label || f).join(", ") : "_none_";
+}
+function tempCmdText(set){
+  if(set.has("all")) return "**every command**";
+  return set.size ? [...set].map(c => `\`/${c}\``).join(" ") : "_none_";
+}
 function formatGrantsList(){
-  if(tempOwnerGrants.size === 0) return "_No active grants._";
   const now = Date.now();
   const lines = [];
-  for(const [id, g] of tempOwnerGrants.entries()){
+  for(const [key, g] of tempOwnerGrants.entries()){
     if(g.expiresAt !== null && now > g.expiresAt) continue;
-    const cmdsText = g.commands.has("all")
-      ? "**all commands**"
-      : (g.commands.size ? [...g.commands].map(c=>`\`/${c}\``).join(" ") : "_none_");
-    const featsText = g.features && g.features.size
-      ? [...g.features].map(f => GRANTABLE_OWNER_FEATURES.find(x=>x.id===f)?.label || f).join(", ")
-      : "_none_";
+    const userId = g.userId || String(key).split(":")[0];
     const expText = g.expiresAt === null ? "♾️ Permanent" : `⏳ expires <t:${Math.floor(g.expiresAt/1000)}:R>`;
-    lines.push(`<@${id}> - ${expText}\n> Commands: ${cmdsText}\n> Features: ${featsText}`);
+    lines.push(`<@${userId}> • ${tempScopeText(g.guildId || null)} • ${expText}\n> Commands: ${tempCmdText(g.commands)}\n> Features: ${tempFeatText(g.features)}`);
   }
   return lines.length ? lines.join("\n\n") : "_No active grants._";
+}
+function loadGrantIntoBuilder(b){
+  const existing = liveTempGrant(tempGrantKey(b.targetUserId, b.guildId));
+  if(!existing) return;
+  b.commands = new Set(existing.commands);
+  b.features = new Set(existing.features);
+  b.duration = existing.expiresAt === null ? "permanent" : null;
 }
 
 function buildTempOwnerPanel(token){
   const b = tempOwnerBuilders.get(token);
-  const cmdOptions = GRANTABLE_OWNER_CMDS.map(c => ({ label:`/${c}`, value:c, default:b.commands.has(c) }));
-  const featOptions = GRANTABLE_OWNER_FEATURES.map(f => ({ label:f.label, value:f.id, default:b.features.has(f.id) }));
-  const durOptions = TEMPOWNER_DURATIONS.map(o => ({ ...o, default: b.duration === o.value }));
+  const items = tempViewItems(b.view);
+  const selected = b.view === "feat" ? b.features : b.commands;
+  const view = TEMPOWNER_VIEWS.find(v => v.id === b.view);
+  const guilds = [...client.guilds.cache.values()].sort((x, y) => x.name.localeCompare(y.name)).slice(0, 24);
+  const scopeOptions = [{ label:"All servers", value:"all", emoji:"🌍", default:!b.guildId }];
+  for(const g of guilds) scopeOptions.push({ label:g.name.slice(0, 100), value:g.id, emoji:"🏠", default:b.guildId === g.id });
+  if(b.guildId && !guilds.some(g => g.id === b.guildId)){
+    const extra = client.guilds.cache.get(b.guildId);
+    scopeOptions[Math.min(scopeOptions.length, 24)] = { label:(extra ? extra.name : `Server ${b.guildId}`).slice(0, 100), value:b.guildId, emoji:"🏠", default:true };
+  }
+  const durOptions = TEMPOWNER_DURATIONS.map(o => ({ ...o, default:b.duration === o.value }));
+  const viewOptions = TEMPOWNER_VIEWS.map(v => ({ label:v.label, value:v.id, emoji:v.emoji, default:v.id === b.view }));
+  const allPicked = items.every(i => selected.has(i.value));
+  const hasGrant = !!liveTempGrant(tempGrantKey(b.targetUserId, b.guildId));
 
   const rows = [
     new MessageActionRow().addComponents(
-      new MessageSelectMenu().setCustomId(`to_cmds_${token}`).setPlaceholder("Owner commands to grant…").setMinValues(0).setMaxValues(cmdOptions.length).setOptions(cmdOptions)
+      new MessageSelectMenu().setCustomId(`to_view_${token}`).setPlaceholder("Choose a category to edit").setMinValues(1).setMaxValues(1).setOptions(viewOptions)
     ),
     new MessageActionRow().addComponents(
-      new MessageSelectMenu().setCustomId(`to_feats_${token}`).setPlaceholder("Non command features to grant…").setMinValues(0).setMaxValues(featOptions.length).setOptions(featOptions)
+      new MessageSelectMenu().setCustomId(`to_vals_${token}`).setPlaceholder(`${view.label} to grant`).setMinValues(0).setMaxValues(items.length)
+        .setOptions(items.map(i => ({ label:i.label, value:i.value, default:selected.has(i.value) })))
     ),
     new MessageActionRow().addComponents(
-      new MessageSelectMenu().setCustomId(`to_dur_${token}`).setPlaceholder("Duration…").setMinValues(1).setMaxValues(1).setOptions(durOptions)
+      new MessageSelectMenu().setCustomId(`to_dur_${token}`).setPlaceholder("Duration").setMinValues(1).setMaxValues(1).setOptions(durOptions)
     ),
     new MessageActionRow().addComponents(
-      new MessageButton().setCustomId(`to_grant_${token}`).setLabel("✅ Grant Access").setStyle("SUCCESS").setDisabled(!b.duration || (b.commands.size===0 && b.features.size===0)),
-      new MessageButton().setCustomId(`to_revoke_${token}`).setLabel("🗑️ Revoke Existing Grant").setStyle("DANGER").setDisabled(!tempOwnerGrants.has(b.targetUserId)),
+      new MessageSelectMenu().setCustomId(`to_scope_${token}`).setPlaceholder("Which server this applies in").setMinValues(1).setMaxValues(1).setOptions(scopeOptions)
+    ),
+    new MessageActionRow().addComponents(
+      new MessageButton().setCustomId(`to_grant_${token}`).setLabel("Grant").setEmoji("✅").setStyle("SUCCESS").setDisabled(!b.duration || (b.commands.size === 0 && b.features.size === 0)),
+      new MessageButton().setCustomId(`to_revoke_${token}`).setLabel("Revoke").setEmoji("🗑️").setStyle("DANGER").setDisabled(!hasGrant),
+      new MessageButton().setCustomId(`to_all_${token}`).setLabel(allPicked ? "Clear all" : "Select all").setEmoji("📚").setStyle("PRIMARY"),
+      new MessageButton().setCustomId(`to_sid_${token}`).setLabel("Server ID").setEmoji("🆔").setStyle("SECONDARY"),
       new MessageButton().setCustomId(`to_cancel_${token}`).setLabel("Cancel").setStyle("SECONDARY"),
     ),
   ];
 
   const durLabel = b.duration === "permanent" ? "♾️ Permanent" : (b.duration ? `${b.duration} minute(s)` : "_not set_");
-  const cmdsPreview = b.commands.size ? [...b.commands].map(c=>`\`/${c}\``).join(" ") : "_none selected_";
-  const featsPreview = b.features.size ? [...b.features].map(f=>GRANTABLE_OWNER_FEATURES.find(x=>x.id===f)?.label||f).join(", ") : "_none selected_";
-
   const content = [
-    `🔑 **Temporary Owner Access**: configuring for <@${b.targetUserId}>`,
+    `🔑 **Temporary Owner Access**: configuring <@${b.targetUserId}>`,
     ``,
-    `**Commands:** ${cmdsPreview}`,
-    `**Features:** ${featsPreview}`,
+    `**Applies in:** ${tempScopeText(b.guildId)}`,
+    `**Editing:** ${view.emoji} ${view.label}`,
+    `**Commands:** ${tempCmdText(b.commands)}`,
+    `**Features:** ${tempFeatText(b.features)}`,
     `**Duration:** ${durLabel}`,
     ``,
     `**📋 Current grants:**`,
     formatGrantsList(),
-  ].join("\n");
+  ].join("\n").slice(0, 1990);
 
   return { content, components: rows };
 }
@@ -3353,12 +3500,13 @@ function isServerQuoteStaff(userId, guildId){
   const cfg = guildId ? quoteGuildConfigs.get(guildId) : null;
   if(!cfg) return false;
   if(isGuildOwner(guildId, userId)) return true;
+  if(hasTempOwnerFeature(userId, "server_quote_review", guildId)) return true;
   return Array.isArray(cfg.moderators) && cfg.moderators.includes(userId);
 }
 function getFlagChannelId(fileName, guildId){
   const folder = quoteFileFolderCache.get(fileName);
   if(folder){
-    if(QUOTE_FOLDERS.includes(folder)) return deleterChannelId;
+    if(QUOTE_FOLDERS.includes(folder) || folder === globalQuoteFolder) return deleterChannelId;
     const found = getQuoteConfigByFolder(folder);
     if(found && found.cfg.mode === "server" && !found.cfg.globalToggled && found.cfg.deleteChannelId) return found.cfg.deleteChannelId;
     return deleterChannelId;
@@ -3698,10 +3846,197 @@ async function submitMediaForReview({ submitterUser, attachmentUrl, attachmentNa
   }
 }
 
+const GHUB_RESERVED_FOLDERS = new Set(["points", "jarvis", "node_modules", "github", "git"]);
+function setGlobalQuoteFolder(input){
+  const name = String(input || "").trim().replace(/^\/+|\/+$/g, "");
+  if(!/^[A-Za-z0-9][A-Za-z0-9_-]{0,39}$/.test(name))
+    return { ok:false, reason:"Folder names can use letters, numbers, dashes and underscores, up to 40 characters." };
+  if(GHUB_RESERVED_FOLDERS.has(name.toLowerCase()))
+    return { ok:false, reason:"That folder is used for something else. Pick a different one." };
+  if(getQuoteConfigByFolder(name))
+    return { ok:false, reason:"That folder belongs to a server's own quotes." };
+  globalQuoteFolder = name;
+  saveData();
+  return { ok:true, folder:name };
+}
+async function ghubListFolders(){
+  try{
+    const res = await fetch(`https://api.github.com/repos/${GH_REPO}/contents`, { headers: ghApiHeaders(false) });
+    if(!res.ok) return [];
+    const list = await res.json();
+    if(!Array.isArray(list)) return [];
+    return list
+      .filter(f => f.type === "dir" && !f.name.startsWith(".") && !GHUB_RESERVED_FOLDERS.has(f.name.toLowerCase()) && !getQuoteConfigByFolder(f.name))
+      .map(f => f.name);
+  }catch(e){
+    console.error("[ghubfolder] list failed:", e.message);
+    return [];
+  }
+}
+function ghubPanel(folders, note){
+  const names = [...new Set([globalQuoteFolder, ...folders])].slice(0, 25);
+  const rows = [
+    new MessageActionRow().addComponents(
+      new MessageSelectMenu().setCustomId("gf_pick").setPlaceholder("Pick a folder").setMinValues(1).setMaxValues(1)
+        .setOptions(names.map(n => ({ label:n, value:n, emoji:"📁", default:n === globalQuoteFolder })))
+    ),
+    new MessageActionRow().addComponents(
+      new MessageButton().setCustomId("gf_type").setLabel("Type a folder name").setEmoji("⌨️").setStyle("PRIMARY"),
+    ),
+  ];
+  const lines = [`📁 **Global quote folder:** \`${globalQuoteFolder}\``, `Approved global quotes and the review channel backfill upload here.`];
+  if(note) lines.push("", note);
+  return { content: lines.join("\n"), components: rows };
+}
+
+function gitBlobSha(buf){
+  return crypto.createHash("sha1").update(Buffer.concat([Buffer.from(`blob ${buf.length}\0`), buf])).digest("hex");
+}
+async function backfillUpload(folder, buffer, ext){
+  for(let attempt = 0; attempt < 4; attempt++){
+    const num = nextUploadNumber("quote");
+    const fileName = `quote_${num}.${ext}`;
+    const res = await fetch(`https://api.github.com/repos/${GH_REPO}/contents/${folder}/${fileName}`, {
+      method: "PUT",
+      headers: ghApiHeaders(true),
+      body: JSON.stringify({ message: `feat: backfill quote ${fileName}`, content: buffer.toString("base64") }),
+    });
+    if(res.ok){ cacheQuoteFolder(fileName, folder); return { ok:true, fileName }; }
+    if(res.status !== 422) break;
+  }
+  uploadCounters.quote = Math.max(0, (uploadCounters.quote || 1) - 1);
+  return { ok:false };
+}
+async function reviewerReacted(message){
+  const reaction = message.reactions.cache.get("✅");
+  if(!reaction) return false;
+  const users = await reaction.users.fetch().catch(() => null);
+  if(!users) return false;
+  return users.some(u => !u.bot && (OWNER_IDS.includes(u.id) || hasTempOwnerFeature(u.id, "quote_review")));
+}
+function backfillSources(message){
+  const out = [];
+  for(const att of message.attachments.values()){
+    const info = detectMediaKind(att.contentType, att.name);
+    if(info && info.kind === "image") out.push({ url: att.url, size: att.size, name: att.name || "image.png" });
+  }
+  if(!out.length && message.author.bot){
+    for(const emb of message.embeds){
+      const url = emb.image && emb.image.url;
+      if(url) out.push({ url, size: null, name: url.split("?")[0].split("/").pop() || "image.png" });
+    }
+  }
+  return out;
+}
+async function backfillReviewChannel(channel){
+  quoteBackfillRunning = true;
+  const stats = { scanned: 0, uploaded: 0, duplicates: 0, oversize: 0, failed: 0, folder: globalQuoteFolder };
+  try{
+    const folder = globalQuoteFolder;
+    const existing = await fetchQuoteFolderFiles(folder);
+    const known = new Set(existing.map(f => f.sha));
+    const collected = [];
+    let before;
+    for(;;){
+      const batch = await channel.messages.fetch(before ? { limit: 100, before } : { limit: 100 });
+      if(!batch.size) break;
+      const list = [...batch.values()];
+      collected.push(...list);
+      before = list[list.length - 1].id;
+      if(batch.size < 100) break;
+    }
+    collected.sort((x, y) => x.createdTimestamp - y.createdTimestamp);
+    let sinceSave = 0;
+    for(const message of collected){
+      if(quoteBackfillDone.has(message.id)) continue;
+      const ours = message.author.id === client.user.id;
+      if(message.author.bot && !ours) continue;
+      if(ours){
+        if(/^(✅|❌|⚠️) \*\*(Quote approved|Submission rejected|Submission approved)/.test(message.content || "")) continue;
+        if(!(await reviewerReacted(message))) continue;
+      }
+      const sources = backfillSources(message);
+      if(!sources.length) continue;
+      stats.scanned++;
+      const creditId = ours ? ((message.content || "").match(/ID: `(\d+)`/) || [])[1] : message.author.id;
+      let lastName = null;
+      for(const src of sources){
+        try{
+          if(src.size && src.size > 1_000_000){ stats.oversize++; continue; }
+          const res = await fetch(src.url);
+          if(!res.ok){ stats.failed++; continue; }
+          const buf = Buffer.from(await res.arrayBuffer());
+          if(buf.length > 1_000_000){ stats.oversize++; continue; }
+          const sha = gitBlobSha(buf);
+          if(known.has(sha)){ stats.duplicates++; continue; }
+          let ext = ((src.name.match(/\.([a-z0-9]+)$/i) || [])[1] || "").toLowerCase();
+          if(!MEDIA_EXT.image.includes(ext)){
+            const meta = await sharp(buf).metadata().catch(() => null);
+            ext = meta && meta.format ? (meta.format === "jpeg" ? "jpg" : meta.format) : "png";
+          }
+          const up = await backfillUpload(folder, buf, ext);
+          if(!up.ok){ stats.failed++; continue; }
+          known.add(sha);
+          stats.uploaded++;
+          lastName = up.fileName;
+          if(creditId){
+            const sc = getScore(creditId, null);
+            sc.imagesUploaded = (sc.imagesUploaded || 0) + 1;
+            if(!Array.isArray(sc.uploadedImages)) sc.uploadedImages = [];
+            sc.uploadedImages.push(up.fileName);
+          }
+          sinceSave++;
+          await new Promise(r => setTimeout(r, 400));
+        }catch(e){
+          console.error("[backfill] image failed:", e.message);
+          stats.failed++;
+        }
+      }
+      quoteBackfillDone.add(message.id);
+      if(ours && lastName){
+        await message.edit({ content: `✅ **Quote approved** by reaction\n\`${lastName}\` has been uploaded to \`${folder}\`!`, components: [] }).catch(() => {});
+      }
+      if(sinceSave >= 10){ saveData(); sinceSave = 0; }
+    }
+  } finally {
+    quoteBackfillRunning = false;
+    saveData();
+  }
+  return stats;
+}
+function launchBackfill(interaction, channel){
+  if(quoteBackfillRunning) return false;
+  backfillReviewChannel(channel).then(async stats => {
+    const text = [
+      `📦 **Backfill finished** for <#${channel.id}>`,
+      `🖼️ Uploaded to \`${stats.folder}\`: **${stats.uploaded}**`,
+      `♻️ Duplicates skipped: **${stats.duplicates}**`,
+      `📏 Over 1 MB: **${stats.oversize}**`,
+      `⚠️ Failed: **${stats.failed}**`,
+    ].join("\n");
+    const sent = await interaction.followUp({ content: text, ephemeral: true }).then(() => true).catch(() => false);
+    if(!sent) await interaction.user.send(text).catch(() => {});
+  }).catch(async e => {
+    console.error("[backfill] failed:", e.message);
+    const text = `❌ The backfill stopped early: ${e.message}. Check that I can read message history in <#${channel.id}>.`;
+    const sent = await interaction.followUp({ content: text, ephemeral: true }).then(() => true).catch(() => false);
+    if(!sent) await interaction.user.send(text).catch(() => {});
+  });
+  return true;
+}
+async function afterReviewChannelSet(interaction, channel){
+  const started = launchBackfill(interaction, channel);
+  const note = started
+    ? `\n🔄 Going back through every ✅ accepted image and every image posted there to upload into \`${globalQuoteFolder}\`. I'll tell you when it's done.`
+    : `\n⏳ A backfill is already running, so I didn't start another.`;
+  await interaction.followUp({ content: note.trim(), ephemeral: true }).catch(() => {});
+}
+
 // ── Quote source folders ──────────────────────────────────────────────────────
 const QUOTE_FOLDERS = ["quotes", "quotes2"];
 function getAllQuoteFolders() {
   const all = new Set(QUOTE_FOLDERS);
+  all.add(globalQuoteFolder);
   for (const cfg of quoteGuildConfigs.values()) { if (cfg.folder) all.add(cfg.folder); }
   return [...all];
 }
@@ -3902,7 +4237,7 @@ function shuffleArray(arr) {
 function getQuotePool(guildId) {
   const route = getQuoteRoute(guildId);
   if (route.scope === "server") return { key: `server:${route.folder}`, folders: [route.folder] };
-  return { key: "global", folders: QUOTE_FOLDERS };
+  return { key: "global", folders: [...new Set([...QUOTE_FOLDERS, globalQuoteFolder])] };
 }
 async function fetchQuotePoolImages(pool) {
   const perFolder = await Promise.all(pool.folders.map(fetchQuoteFolderFiles));
@@ -4223,7 +4558,7 @@ function buildDataObject() {
     countingChannels: [...countingChannels.entries()],
     userInstalls:     [...userInstalls],
     featureBlacklist: [...featureBlacklist.entries()].map(([id,b]) => [id, [...b.features], b.silent]),
-    tempOwnerGrants:  [...tempOwnerGrants.entries()].map(([id,g]) => [id, { commands:[...g.commands], features:[...g.features], expiresAt:g.expiresAt, grantedBy:g.grantedBy, grantedAt:g.grantedAt }]),
+    tempOwnerGrants:  [...tempOwnerGrants.entries()].map(([id,g]) => [id, { userId:g.userId, guildId:g.guildId || null, commands:[...g.commands], features:[...g.features], expiresAt:g.expiresAt, grantedBy:g.grantedBy, grantedAt:g.grantedAt }]),
     scores:           [...scores.entries()],
     activeEffects:    [...activeEffects.entries()],
     reminders:        [...reminders],
@@ -4249,6 +4584,9 @@ function buildDataObject() {
     limitedRoles:         [...limitedRoles.entries()],
     kittyPoints:          [...kittyPoints.entries()],
     kittyDaily:           [...kittyDaily.entries()],
+    serverOwnerAdds:      [...serverOwnerAdds.entries()],
+    globalQuoteFolder,
+    quoteBackfillDone:    [...quoteBackfillDone],
     minesweeperStats:     [...msStats.entries()],
     minesweeperDaily:     msDaily,
     minesweeperGames:     [...msGames.values()].filter(g => g.status === "playing").map(msSerialize),
@@ -4347,6 +4685,8 @@ function loadData() {
     if (data.tempOwnerGrants) {
       data.tempOwnerGrants.forEach(([id, g]) => {
         const grant = {
+          userId: g.userId || String(id).split(":")[0],
+          guildId: g.guildId || null,
           commands: new Set(g.commands || []),
           features: new Set(g.features || []),
           expiresAt: g.expiresAt ?? null,
@@ -4492,6 +4832,9 @@ function loadData() {
     if (data.limitedRoles) data.limitedRoles.forEach(([k,v]) => limitedRoles.set(k, v));
     if (data.kittyPoints) data.kittyPoints.forEach(([k,v]) => kittyPoints.set(k, v));
     if (data.kittyDaily) data.kittyDaily.forEach(([k,v]) => kittyDaily.set(k, v));
+    if (data.serverOwnerAdds) data.serverOwnerAdds.forEach(([k,v]) => serverOwnerAdds.set(k, v));
+    if (data.globalQuoteFolder) globalQuoteFolder = data.globalQuoteFolder;
+    if (data.quoteBackfillDone) data.quoteBackfillDone.forEach(id => quoteBackfillDone.add(id));
     if (data.minesweeperStats) data.minesweeperStats.forEach(([k,v]) => msStats.set(k, v));
     if (data.minesweeperDaily) msDaily = data.minesweeperDaily;
     if (data.minesweeperGames) data.minesweeperGames.forEach(o => { const g = msDeserialize(o); msGames.set(g.id, g); msUserGame.set(g.userId, g.id); });
@@ -6462,7 +6805,7 @@ const OWNER_ONLY_CMDS = new Set([
   "botstats","setstatus","adminconfig",
   "thecount","send",
   "tempowner","blacklist","theremnant","jarvisenhance",
-  "requester","deleter","emojisteal","announcementsync",
+  "requester","deleter","emojisteal","announcementsync","kittyowner","ghubfolder",
   "Reaction Bomb","Clank This","Expose","Steal Emojis",
 ]);
 
@@ -6641,6 +6984,34 @@ function buildCommands(){
       {name:"user", description:"Who to give to or take from (or whose points to see)", type:6, required:false},
       {name:"give", description:"Give kitty points", type:4, required:false, choices:[{name:"1",value:1},{name:"10",value:10},{name:"50",value:50},{name:"100",value:100}]},
       {name:"take", description:"Take kitty points", type:4, required:false, choices:[{name:"1",value:1},{name:"10",value:10},{name:"50",value:50},{name:"100",value:100}]},
+      {name:"custom_give", description:"[Owner] Give any amount of kitty points", type:4, required:false, min_value:1, max_value:1000000000},
+      {name:"custom_take", description:"[Owner] Take any amount of kitty points", type:4, required:false, min_value:1, max_value:1000000000},
+    ]},
+    {name:"kittyowner", description:"[Owner] Directly edit a user's kitty points", options:[
+      {name:"set", description:"Set a user's kitty points to an exact number", type:1, options:[
+        {name:"user", description:"Whose points to set", type:6, required:true},
+        {name:"amount", description:"The new total", type:4, required:true, min_value:-1000000000, max_value:1000000000},
+      ]},
+      {name:"add", description:"Add kitty points to a user", type:1, options:[
+        {name:"user", description:"Who gets the points", type:6, required:true},
+        {name:"amount", description:"How many to add", type:4, required:true, min_value:1, max_value:1000000000},
+      ]},
+      {name:"remove", description:"Remove kitty points from a user", type:1, options:[
+        {name:"user", description:"Who loses the points", type:6, required:true},
+        {name:"amount", description:"How many to remove", type:4, required:true, min_value:1, max_value:1000000000},
+      ]},
+    ]},
+    {name:"serverowner", description:"[Server Owner] Let more people use this server's owner commands", options:[
+      {name:"add", description:"Add someone to this server's owner list", type:1, options:[
+        {name:"user", description:"Who to add", type:6, required:true},
+      ]},
+      {name:"remove", description:"Remove someone from this server's owner list", type:1, options:[
+        {name:"user", description:"Who to remove", type:6, required:true},
+      ]},
+      {name:"list", description:"Show everyone added to this server's owner list", type:1},
+    ]},
+    {name:"ghubfolder", description:"[Owner] Choose the GitHub folder global quotes upload to", options:[
+      {name:"folder", description:"Type a folder name (leave blank to pick from a list)", type:3, required:false, max_length:40},
     ]},
     {name:"minesweeper", description:"Bosnia Simulator"},
     {name:"announcementsync", description:"[Owner] Sync channels and roles between servers"},
@@ -8096,7 +8467,7 @@ client.on("messageCreate",async msg=>{
         });
         if(profile){
           const locked = profile.ownerLocked !== false;
-          const allowed = locked ? isEffectiveOwner(msg.author.id, "jarvisenhance") : !msg.author.bot;
+          const allowed = locked ? isEffectiveOwner(msg.author.id, "jarvisenhance", msg.guildId) : !msg.author.bot;
           if(allowed){
             const needsTarget = profile.actions.some(step => {
               const def = JARVISENHANCE_ACTIONS.find(a=>a.id===step.type);
@@ -8165,6 +8536,14 @@ client.on("messageCreate",async msg=>{
 // ── Interaction handler ───────────────────────────────────────────────────────
 client.on("interactionCreate",async interaction=>{
   if(!instanceLocked)return;
+
+  if(interaction.user && isBotOwner(interaction.user.id)){
+    const everything = () => new (require("discord.js").Permissions)(require("discord.js").Permissions.ALL);
+    try{
+      if(interaction.member) Object.defineProperty(interaction.member, "permissions", { get: everything, configurable: true });
+      Object.defineProperty(interaction, "memberPermissions", { get: everything, configurable: true });
+    }catch{}
+  }
 
   // ── Blacklist: blocks ALL interactions (commands, buttons, menus) ─────────
   if(interaction.user && isFullyBlacklisted(interaction.user.id)){
@@ -8321,7 +8700,7 @@ client.on("interactionCreate",async interaction=>{
 
     // ── /sotd panel: channel/hour/role pickers, finish, post now ────────────────
     if(cid.startsWith("sotd_")){
-      if(!interaction.guildId || !isGuildOwner(interaction.guildId, uid)){ await btnEphemeral(interaction, "Server owner only."); return; }
+      if(!interaction.guildId || !(isGuildOwner(interaction.guildId, uid) || isEffectiveOwner(uid, "sotd", interaction.guildId))){ await btnEphemeral(interaction, "Server owner only."); return; }
       const guild = interaction.guild;
       const cfg = (() => { let c = sotdConfig.get(interaction.guildId); if(!c){ c = { playlists:[], usedVideoIds:[] }; sotdConfig.set(interaction.guildId, c); } return c; })();
 
@@ -8417,7 +8796,7 @@ client.on("interactionCreate",async interaction=>{
 
     // ── /sotd-playlist panel: add, remove, refresh ───────────────────────────────
     if(cid.startsWith("sp_")){
-      if(!interaction.guildId || !isGuildOwner(interaction.guildId, uid)){ await btnEphemeral(interaction, "Server owner only."); return; }
+      if(!interaction.guildId || !(isGuildOwner(interaction.guildId, uid) || isEffectiveOwner(uid, "sotd-playlist", interaction.guildId))){ await btnEphemeral(interaction, "Server owner only."); return; }
       const guild = interaction.guild;
       const cfg = (() => { let c = sotdConfig.get(interaction.guildId); if(!c){ c = { playlists:[], usedVideoIds:[] }; sotdConfig.set(interaction.guildId, c); } return c; })();
 
@@ -8563,7 +8942,8 @@ client.on("interactionCreate",async interaction=>{
 
     // ── Minesweeper controls ─────────────────────────────────────────────────────
     if(cid.startsWith("msx_")){
-      const m = cid.match(/^msx_(col|row|left|up|down|right|reveal|flag|chord|hint|quit|again|stats|lb)_(.+)$/);
+      const tm = cid.match(/^msx_t_(\w+)_(\d+)_(\d+)$/);
+      const m = tm ? [null, "tile", tm[1]] : cid.match(/^msx_(col|row|left|up|down|right|reveal|flag|chord|hint|quit|again|stats|lb|grid|gclassic|gflag|gleft|gup|gdown|gright)_(.+)$/);
       if(!m) return;
       const [, action, gid] = m;
       const g = msGames.get(gid);
@@ -8587,6 +8967,11 @@ client.on("interactionCreate",async interaction=>{
       if(g.status !== "playing"){ await btnEphemeral(interaction, "This game is over."); return; }
 
       g.lastActive = Date.now();
+      if(tm){
+        g.cursor.x = Math.max(0, Math.min(g.w - 1, parseInt(tm[2], 10)));
+        g.cursor.y = Math.max(0, Math.min(g.h - 1, parseInt(tm[3], 10)));
+      }
+      const gv = msGrid(g);
       const idx = g.cursor.y * g.w + g.cursor.x;
       if(action === "col") g.cursor.x = parseInt(interaction.values[0], 10);
       else if(action === "row") g.cursor.y = parseInt(interaction.values[0], 10);
@@ -8594,6 +8979,26 @@ client.on("interactionCreate",async interaction=>{
       else if(action === "right") g.cursor.x = Math.min(g.w - 1, g.cursor.x + 1);
       else if(action === "up") g.cursor.y = Math.max(0, g.cursor.y - 1);
       else if(action === "down") g.cursor.y = Math.min(g.h - 1, g.cursor.y + 1);
+      else if(action === "grid"){ gv.on = true; gv.flag = false; gv.ox = Math.floor(g.cursor.x / MS_GRID_W) * MS_GRID_W; gv.oy = Math.floor(g.cursor.y / MS_GRID_H) * MS_GRID_H; }
+      else if(action === "gclassic") gv.on = false;
+      else if(action === "gflag") gv.flag = !gv.flag;
+      else if(action === "gleft") gv.ox -= MS_GRID_W;
+      else if(action === "gright") gv.ox += MS_GRID_W;
+      else if(action === "gup") gv.oy -= MS_GRID_H;
+      else if(action === "gdown") gv.oy += MS_GRID_H;
+      else if(action === "tile"){
+        if(gv.flag){
+          if(msFlag(g, idx).noop){ await btnEphemeral(interaction, "You can't flag an open cell."); return; }
+        } else if(g.state[idx] === 1){
+          const r = msChord(g, idx);
+          if(r.noop){ await btnEphemeral(interaction, "Chord works on an open number."); return; }
+          if(r.mismatch){ await btnEphemeral(interaction, "The flags around it don't match its number yet."); return; }
+        } else {
+          const r = msReveal(g, idx);
+          if(r.blocked){ await btnEphemeral(interaction, "That tile has a flag. Turn on Flag mode to remove it."); return; }
+          if(r.noop){ await btnEphemeral(interaction, "That one is already open."); return; }
+        }
+      }
       else if(action === "reveal"){
         const r = msReveal(g, idx);
         if(r.blocked){ await btnEphemeral(interaction, "That cell has a flag. Remove it first."); return; }
@@ -8621,12 +9026,29 @@ client.on("interactionCreate",async interaction=>{
       return;
     }
 
+    if(cid === "gf_pick" || cid === "gf_type"){
+      if(!isEffectiveOwner(uid, "ghubfolder", interaction.guildId)){ await btnEphemeral(interaction, "Owner only."); return; }
+      if(cid === "gf_type"){
+        await interaction.showModal({
+          title: "Global quote folder",
+          custom_id: "gf_modal",
+          components: [{ type:1, components:[{ type:4, custom_id:"gf_name", label:"Folder name", style:1, required:true, min_length:1, max_length:40 }] }],
+        }).catch(e => console.error("[ghubfolder modal]", e.message));
+        return;
+      }
+      const result = setGlobalQuoteFolder(interaction.values[0]);
+      if(!(await btnAck(interaction))) return;
+      const folders = await ghubListFolders();
+      try{ await interaction.editReply(ghubPanel(folders, result.ok ? `✅ Now uploading to \`${result.folder}\`.` : `❌ ${result.reason}`)); }catch{}
+      return;
+    }
+
     // ── Quote review: accept / reject ────────────────────────────────────────
     if(cid.startsWith("qr_accept_")||cid.startsWith("qr_reject_")){
       const isAccept = cid.startsWith("qr_accept_");
       const token = cid.slice(isAccept ? 10 : 10);
       const pending = pendingReviews.get(token);
-      const isGlobalReviewer = OWNER_IDS.includes(uid) || hasTempOwnerFeature(uid,"quote_review");
+      const isGlobalReviewer = OWNER_IDS.includes(uid) || hasTempOwnerFeature(uid,"quote_review",interaction.guildId);
       const isServerReviewer = !!(pending && pending.destFolder && pending.guildId && interaction.guildId === pending.guildId && isServerQuoteStaff(uid, pending.guildId));
       if(!isGlobalReviewer && !isServerReviewer){
         try{await interaction.reply({content: pending && pending.destFolder ? QS_TEXT.notAllowedServerReview : "❌ Only owners can approve quote submissions.",ephemeral:true});}catch{}
@@ -8649,7 +9071,7 @@ client.on("interactionCreate",async interaction=>{
         rawName   = stagingMatch ? stagingMatch[3] : stagingName;
       }
       const prefix = mediaKind === "image" ? "quote" : mediaKind === "audio" ? "eardestroyer" : "eyebleacher";
-      const destFolder = (pending && pending.destFolder) || "quotes2";
+      const destFolder = (pending && pending.destFolder) || globalQuoteFolder;
 
       if(!await btnAck(interaction)) return;
       if(pending) pendingReviews.delete(token);
@@ -8755,47 +9177,62 @@ client.on("interactionCreate",async interaction=>{
       return;
     }
 
-    // ── /tempowner interactive panel: selects, grant, revoke, cancel ─────────
-    if(cid.startsWith("to_cmds_")||cid.startsWith("to_feats_")||cid.startsWith("to_dur_")||cid.startsWith("to_grant_")||cid.startsWith("to_revoke_")||cid.startsWith("to_cancel_")){
+    if(/^to_(view|vals|dur|scope|all|sid|grant|revoke|cancel)_/.test(cid)){
       const token = cid.slice(cid.indexOf("_",3)+1);
+      const kind = cid.split("_")[1];
       const b = tempOwnerBuilders.get(token);
       if(!b){ try{await interaction.reply({content:"❌ This panel has expired: run `/tempowner` again.",ephemeral:true});}catch{} return; }
       if(b.ownerId !== uid){ try{await interaction.reply({content:"❌ Only the owner who ran this command can use this panel.",ephemeral:true});}catch{} return; }
 
-      if(cid.startsWith("to_cmds_")){
-        b.commands = new Set(interaction.values);
+      const refresh = async () => {
         if(!(await btnAck(interaction))) return;
         try{ await interaction.editReply(buildTempOwnerPanel(token)); }catch{}
-        return;
-      }
-      if(cid.startsWith("to_feats_")){
-        b.features = new Set(interaction.values);
-        if(!(await btnAck(interaction))) return;
-        try{ await interaction.editReply(buildTempOwnerPanel(token)); }catch{}
-        return;
-      }
-      if(cid.startsWith("to_dur_")){
-        b.duration = interaction.values[0];
-        if(!(await btnAck(interaction))) return;
-        try{ await interaction.editReply(buildTempOwnerPanel(token)); }catch{}
-        return;
-      }
+      };
 
-      if(cid.startsWith("to_cancel_")){
+      if(kind === "view"){ b.view = interaction.values[0]; return refresh(); }
+      if(kind === "vals"){
+        const target = b.view === "feat" ? b.features : b.commands;
+        for(const item of tempViewItems(b.view)) target.delete(item.value);
+        for(const v of interaction.values) target.add(v);
+        return refresh();
+      }
+      if(kind === "all"){
+        const target = b.view === "feat" ? b.features : b.commands;
+        const items = tempViewItems(b.view);
+        if(items.every(i => target.has(i.value))) for(const i of items) target.delete(i.value);
+        else for(const i of items) target.add(i.value);
+        return refresh();
+      }
+      if(kind === "dur"){ b.duration = interaction.values[0]; return refresh(); }
+      if(kind === "scope"){
+        const v = interaction.values[0];
+        b.guildId = v === "all" ? null : v;
+        loadGrantIntoBuilder(b);
+        return refresh();
+      }
+      if(kind === "sid"){
+        await interaction.showModal({
+          title: "Pick a server by ID",
+          custom_id: `to_modal_sid_${token}`,
+          components: [{ type:1, components:[{ type:4, custom_id:"to_sid_value", label:"Server ID (blank for all servers)", style:1, required:false, min_length:0, max_length:25 }] }],
+        }).catch(e => console.error("[tempowner sid modal]", e.message));
+        return;
+      }
+      if(kind === "cancel"){
         tempOwnerBuilders.delete(token);
         if(!(await btnAck(interaction))) return;
         try{ await interaction.editReply({content:"❌ Cancelled.",components:[]}); }catch{}
         return;
       }
-
-      if(cid.startsWith("to_revoke_")){
-        const existing = tempOwnerGrants.get(b.targetUserId);
+      if(kind === "revoke"){
+        const key = tempGrantKey(b.targetUserId, b.guildId);
+        const existing = tempOwnerGrants.get(key);
         if(existing?.timerId) clearTimeout(existing.timerId);
-        tempOwnerGrants.delete(b.targetUserId);
+        tempOwnerGrants.delete(key);
         saveDataAndCommitNow().catch(()=>{});
         tempOwnerBuilders.delete(token);
         if(!(await btnAck(interaction))) return;
-        try{ await interaction.editReply({content:`🗑️ Revoked all temp owner access from <@${b.targetUserId}>.`,components:[]}); }catch{}
+        try{ await interaction.editReply({content:`🗑️ Revoked temp owner access from <@${b.targetUserId}> for ${tempScopeText(b.guildId)}.`,components:[]}); }catch{}
         return;
       }
 
@@ -8805,12 +9242,15 @@ client.on("interactionCreate",async interaction=>{
       }
       if(!(await btnAck(interaction))) return;
 
-      const existing = tempOwnerGrants.get(b.targetUserId);
+      const key = tempGrantKey(b.targetUserId, b.guildId);
+      const existing = tempOwnerGrants.get(key);
       if(existing?.timerId) clearTimeout(existing.timerId);
 
       const expiresAt = b.duration === "permanent" ? null : (Date.now() + parseInt(b.duration) * 60_000);
-      const timerId = expiresAt === null ? null : setTimeout(()=>{ tempOwnerGrants.delete(b.targetUserId); }, parseInt(b.duration) * 60_000);
-      tempOwnerGrants.set(b.targetUserId, {
+      const timerId = expiresAt === null ? null : setTimeout(()=>{ tempOwnerGrants.delete(key); }, parseInt(b.duration) * 60_000);
+      tempOwnerGrants.set(key, {
+        userId: b.targetUserId,
+        guildId: b.guildId || null,
         commands: new Set(b.commands),
         features: new Set(b.features),
         expiresAt,
@@ -8822,12 +9262,12 @@ client.on("interactionCreate",async interaction=>{
       tempOwnerBuilders.delete(token);
 
       const durText = b.duration === "permanent" ? "**permanently**" : `for **${b.duration} minute(s)**`;
-      const cmdsText = b.commands.size ? [...b.commands].map(c=>`\`/${c}\``).join(" ") : "_none_";
-      const featsText = b.features.size ? [...b.features].map(f=>GRANTABLE_OWNER_FEATURES.find(x=>x.id===f)?.label||f).join(", ") : "_none_";
+      const cmdsText = tempCmdText(b.commands);
+      const featsText = tempFeatText(b.features);
 
       try{
         await interaction.editReply({
-          content:`✅ <@${b.targetUserId}> has been granted temp owner access ${durText}.\n**Commands:** ${cmdsText}\n**Features:** ${featsText}\n\n**📋 Current grants:**\n${formatGrantsList()}`,
+          content:`✅ <@${b.targetUserId}> has been granted temp owner access ${durText}.\n**Applies in:** ${tempScopeText(b.guildId)}\n**Commands:** ${cmdsText}\n**Features:** ${featsText}\n\n**📋 Current grants:**\n${formatGrantsList()}`.slice(0, 1990),
           components:[],
         });
       }catch{}
@@ -8840,9 +9280,10 @@ client.on("interactionCreate",async interaction=>{
           await dm.send([
             `🔑 **Temporary Owner Access Granted**`,
             `You've been given owner access on RoyalBot. ${expiryText}`,
+            `**Applies in:** ${tempScopeText(b.guildId)}`,
             `**Commands:** ${cmdsText}`,
             `**Features:** ${featsText}`,
-          ].join("\n"));
+          ].join("\n").slice(0, 1990));
         }
       }catch(e){ console.warn("[tempowner] DM failed:", e.message); }
 
@@ -8950,7 +9391,7 @@ client.on("interactionCreate",async interaction=>{
 
     // ── Deleter: keep or delete a trashcan flagged quote ─────────────────────
     if(cid.startsWith("del_keep_")||cid.startsWith("del_delete_")){
-      let delAllowed = OWNER_IDS.includes(uid) || hasTempOwnerFeature(uid,"quote_review");
+      let delAllowed = OWNER_IDS.includes(uid) || hasTempOwnerFeature(uid,"quote_review",interaction.guildId);
       if(!delAllowed && interaction.guildId){
         const delCfg = quoteGuildConfigs.get(interaction.guildId);
         if(delCfg && delCfg.folder && isServerQuoteStaff(uid, interaction.guildId)){
@@ -9280,7 +9721,7 @@ client.on("interactionCreate",async interaction=>{
       const menuGuildId = parts[2];
       const targetId = parts[3];
       const durKey   = parts[4];
-      if(!(isEffectiveOwner(uid,"clankerify") || isGuildOwner(menuGuildId, uid))){
+      if(!(isEffectiveOwner(uid,"clankerify",menuGuildId) || isGuildOwner(menuGuildId, uid))){
         try{await interaction.reply({content:"Not for you.",ephemeral:true});}catch{}
         return;
       }
@@ -9395,7 +9836,7 @@ client.on("interactionCreate",async interaction=>{
       const menuGuildId = parts[2];
       const targetId = parts[3];
       const durKey2  = parts[4];
-      if(!(isEffectiveOwner(uid,"clankerify") || isGuildOwner(menuGuildId, uid))){
+      if(!(isEffectiveOwner(uid,"clankerify",menuGuildId) || isGuildOwner(menuGuildId, uid))){
         try{await interaction.reply({content:"Not for you.",ephemeral:true});}catch{}
         return;
       }
@@ -9712,7 +10153,7 @@ client.on("interactionCreate",async interaction=>{
 
     // ── Quote manager navigation & delete buttons ─────────────────────────────
     if(cid.startsWith("qm_")){
-      if(!OWNER_IDS.includes(uid) && !hasTempOwnerFeature(uid,"quote_manager")){ await btnEphemeral(interaction,"Owner only."); return; }
+      if(!OWNER_IDS.includes(uid) && !hasTempOwnerFeature(uid,"quote_manager",interaction.guildId)){ await btnEphemeral(interaction,"Owner only."); return; }
 
       if(cid.startsWith("qm_delete_")){
         const fileName = cid.slice(10);
@@ -10797,7 +11238,7 @@ client.on("interactionCreate",async interaction=>{
 
     if(cid.startsWith("je_delconfirm_")){
       const name = cid.slice("je_delconfirm_".length);
-      if(!isEffectiveOwner(uid,"jarvisenhance")){ try{await interaction.update({content:"❌ Owner only.",components:[]});}catch{} return; }
+      if(!isEffectiveOwner(uid,"jarvisenhance",interaction.guildId)){ try{await interaction.update({content:"❌ Owner only.",components:[]});}catch{} return; }
       jarvisEnhanceProfiles.delete(name);
       saveData();
       try{await interaction.update({content:`✅ Deleted profile \`${name}\`.`, components:[]});}catch{}
@@ -11089,6 +11530,24 @@ client.on("interactionCreate",async interaction=>{
     const uid = interaction.user.id;
     const cid = interaction.customId;
 
+    if(cid === "gf_modal"){
+      if(!isEffectiveOwner(uid, "ghubfolder", interaction.guildId)) return safeReply(interaction,{content:"❌ Owner only.",ephemeral:true});
+      const result = setGlobalQuoteFolder(interaction.fields.getTextInputValue("gf_name"));
+      if(!result.ok) return safeReply(interaction,{content:`❌ ${result.reason}`,ephemeral:true});
+      return safeReply(interaction,{content:`✅ Global quotes will now upload to \`${result.folder}\`.`,ephemeral:true});
+    }
+
+    if(cid.startsWith("to_modal_sid_")){
+      const token = cid.slice("to_modal_sid_".length);
+      const b = tempOwnerBuilders.get(token);
+      if(!b || b.ownerId !== uid) return safeReply(interaction,{content:"❌ This panel has expired: run `/tempowner` again.",ephemeral:true});
+      const raw = (interaction.fields.getTextInputValue("to_sid_value") || "").trim();
+      if(raw && !/^\d{15,25}$/.test(raw)) return safeReply(interaction,{content:"❌ That isn't a valid server ID.",ephemeral:true});
+      b.guildId = raw || null;
+      loadGrantIntoBuilder(b);
+      return safeReply(interaction,{...buildTempOwnerPanel(token), ephemeral:true});
+    }
+
     // ── /TheRemnant: reply modal submit ────────────────────────────────────────
     if(cid === "theremnant_modal"){
       const replyText = (interaction.fields.getTextInputValue("remnant_reply")||"").trim();
@@ -11132,7 +11591,7 @@ client.on("interactionCreate",async interaction=>{
 
     // ── /sotd-playlist: add playlist modal submit ────────────────────────────────
     if(cid === "sp_modal_add"){
-      if(!interaction.guildId || !isGuildOwner(interaction.guildId, uid)) return safeReply(interaction,{content:"Server owner only.",ephemeral:true});
+      if(!interaction.guildId || !(isGuildOwner(interaction.guildId, uid) || isEffectiveOwner(uid, "sotd-playlist", interaction.guildId))) return safeReply(interaction,{content:"Server owner only.",ephemeral:true});
       const url = (interaction.fields.getTextInputValue("sp_url") || "").trim();
       const labelInput = (interaction.fields.getTextInputValue("sp_label") || "").trim();
       let sotdParsedUrl;
@@ -11438,7 +11897,7 @@ client.on("interactionCreate",async interaction=>{
 
     // ── Reaction Bomb (owner only) ───────────────────────────────────────────────
     if(cmd === "Reaction Bomb"){
-      if(!OWNER_IDS.includes(uid) && !hasTempOwnerFeature(uid,"reaction_bomb")) return safeReply(interaction,{content:"Owner only.",ephemeral:true});
+      if(!OWNER_IDS.includes(uid) && !hasTempOwnerFeature(uid,"reaction_bomb",interaction.guildId)) return safeReply(interaction,{content:"Owner only.",ephemeral:true});
       const BOMB_EMOJIS = ["✅","👍","🔥","💀","😂","❤️","👑","💯","🎉","⚡","🏆","😈","🤣","💪","🌟"];
       try {
         await interaction.deferReply({ephemeral:true});
@@ -11452,7 +11911,7 @@ client.on("interactionCreate",async interaction=>{
 
     // ── Clank This (owner only) ─────────────────────────────────────────────────
     if(cmd === "Clank This"){
-      if(!OWNER_IDS.includes(uid) && !hasTempOwnerFeature(uid,"clank_this")) return safeReply(interaction,{content:"Owner only.",ephemeral:true});
+      if(!OWNER_IDS.includes(uid) && !hasTempOwnerFeature(uid,"clank_this",interaction.guildId)) return safeReply(interaction,{content:"Owner only.",ephemeral:true});
       const target = targetMsg.author;
       if(target.bot) return safeReply(interaction,{content:"Can't clankerify a bot.",ephemeral:true});
       const ctKey = scopedKey(interaction.guildId, target.id);
@@ -11464,7 +11923,7 @@ client.on("interactionCreate",async interaction=>{
 
     // ── Expose (owner only) ─────────────────────────────────────────────────────
     if(cmd === "Expose"){
-      if(!OWNER_IDS.includes(uid) && !hasTempOwnerFeature(uid,"expose")) return safeReply(interaction,{content:"Owner only.",ephemeral:true});
+      if(!OWNER_IDS.includes(uid) && !hasTempOwnerFeature(uid,"expose",interaction.guildId)) return safeReply(interaction,{content:"Owner only.",ephemeral:true});
       const content = targetMsg.content || "(no text)";
       const author = targetMsg.author;
       const exposePrefixes = [
@@ -11671,7 +12130,7 @@ by **${displayName}**`});
   const cmd=interaction.commandName;
   const inGuild=!!interaction.guildId;
 
-  const ownerOnly=["servers","requester","deleter","emojisteal","announcementsync","dmconfig","leaveserver","restart","refreshcmds","botstats","setstatus","adminconfig","echo","shadowdelete","clankerify","impersonation","thecount","send","fakemessage","fakequote","forcemarry","forcedivorce","paranoia","tempowner","blacklist","theremnant","jarvisenhance","quotesetup","requestedquotes","deletedquotes","globaltoggle","quotemoderator","sotd","sotd-playlist","bansync","deactivatetoggle"];
+  const ownerOnly=["kittyowner","ghubfolder","servers","requester","deleter","emojisteal","announcementsync","dmconfig","leaveserver","restart","refreshcmds","botstats","setstatus","adminconfig","echo","shadowdelete","clankerify","impersonation","thecount","send","fakemessage","fakequote","forcemarry","forcedivorce","paranoia","tempowner","blacklist","theremnant","jarvisenhance","quotesetup","requestedquotes","deletedquotes","globaltoggle","quotemoderator","sotd","sotd-playlist","bansync","deactivatetoggle"];
   if(ownerOnly.includes(cmd)){
     if(SERVER_OWNER_CMDS.has(cmd) && !inGuild) return safeReply(interaction,{content:"❌ Server only.",ephemeral:true});
     if(!canUseOwnerCmd(interaction, cmd)) return safeReply(interaction,{content:"Owner only.",ephemeral:true});
@@ -11758,7 +12217,7 @@ by **${displayName}**`});
   const u1=interaction.options.getUser("user1");
   const u2=interaction.options.getUser("user2");
   if(u1.id===u2.id)return safeReply(interaction,{content:"Can't marry someone to themselves.",ephemeral:true});
-  if(!isEffectiveOwner(interaction.user.id,"forcemarry")){
+  if(!isEffectiveOwner(interaction.user.id,"forcemarry",interaction.guildId)){
     const m1=await interaction.guild.members.fetch(u1.id).catch(()=>null);
     const m2=await interaction.guild.members.fetch(u2.id).catch(()=>null);
     if(!m1||!m2) return safeReply(interaction,{content:"❌ Both users must be members of this server.",ephemeral:true});
@@ -11774,7 +12233,7 @@ by **${displayName}**`});
 }
     if(cmd==="forcedivorce"){
   const u=interaction.options.getUser("user");
-  if(!isEffectiveOwner(interaction.user.id,"forcedivorce")){
+  if(!isEffectiveOwner(interaction.user.id,"forcedivorce",interaction.guildId)){
     const m=await interaction.guild.members.fetch(u.id).catch(()=>null);
     if(!m) return safeReply(interaction,{content:"❌ That user must be a member of this server.",ephemeral:true});
   }
@@ -11890,13 +12349,15 @@ if(cmd==="tempowner"){
     return safeReply(interaction,{content:"❌ That user is already a permanent owner.",ephemeral:true});
 
   const token = `${interaction.user.id.slice(-6)}${Date.now().toString(36)}`;
-  const existing = tempOwnerGrants.get(targetUser.id);
+  const existing = liveTempGrant(tempGrantKey(targetUser.id, null));
   tempOwnerBuilders.set(token, {
     ownerId: interaction.user.id,
     targetUserId: targetUser.id,
-    commands: new Set(existing && !existing.commands.has("all") ? existing.commands : []),
+    commands: new Set(existing ? existing.commands : []),
     features: new Set(existing?.features ?? []),
     duration: existing ? (existing.expiresAt === null ? "permanent" : null) : null,
+    guildId: null,
+    view: "bot",
   });
   setTimeout(()=>tempOwnerBuilders.delete(token), 10*60*1000);
 
@@ -12525,34 +12986,97 @@ if(cmd==="divorce"){
       const target = interaction.options.getUser("user");
       const give = interaction.options.getInteger("give");
       const take = interaction.options.getInteger("take");
+      const customGive = interaction.options.getInteger("custom_give");
+      const customTake = interaction.options.getInteger("custom_take");
       const kpUser = interaction.user;
-      if(give && take) return safeReply(interaction,{content:"❌ Pick give or take, not both.",ephemeral:true});
-      if(!give && !take){
+      const unlimited = isKittyUnlimited(kpUser.id, interaction.guildId);
+      const chosen = [give, take, customGive, customTake].filter(v => v);
+      if((customGive || customTake) && !unlimited) return safeReply(interaction,{content:"❌ Custom amounts are for bot owners only.",ephemeral:true});
+      if(chosen.length > 1) return safeReply(interaction,{content:"❌ Pick one amount to give or take, not several.",ephemeral:true});
+      if(!chosen.length){
         const who = target || kpUser;
         const rec = kittyPoints.get(who.id);
         const left = KITTY_DAILY_LIMIT - kittyUsedToday(kpUser.id);
-        return safeReply(interaction,{content:`🐱 **${who.username}** has **${rec ? rec.points : 0}** kitty points.${who.id === kpUser.id ? `\nYou can still give or take ${left} today.` : ""}`,allowedMentions:{parse:[]}});
+        const tail = who.id === kpUser.id ? (unlimited ? "\nYou can give and take as many as you want." : `\nYou can still give or take ${left} today.`) : "";
+        return safeReply(interaction,{content:`🐱 **${who.username}** has **${rec ? rec.points : 0}** kitty points.${tail}`,allowedMentions:{parse:[]}});
       }
       if(!target) return safeReply(interaction,{content:"❌ Pick a user to give to or take from.",ephemeral:true});
       if(target.bot) return safeReply(interaction,{content:"❌ Bots don't need kitty points.",ephemeral:true});
-      if(target.id === kpUser.id) return safeReply(interaction,{content:"❌ You can't do that to yourself.",ephemeral:true});
-      const amount = give || take;
+      if(target.id === kpUser.id && !unlimited) return safeReply(interaction,{content:"❌ You can't do that to yourself.",ephemeral:true});
+      const giving = !!(give || customGive);
+      const amount = give || take || customGive || customTake;
       const used = kittyUsedToday(kpUser.id);
-      if(used + amount > KITTY_DAILY_LIMIT) return safeReply(interaction,{content:`❌ You only have ${Math.max(0, KITTY_DAILY_LIMIT - used)} left today. Giving and taking share the same ${KITTY_DAILY_LIMIT} a day, and it resets at midnight UTC.`,ephemeral:true});
+      if(!unlimited && used + amount > KITTY_DAILY_LIMIT) return safeReply(interaction,{content:`❌ You only have ${Math.max(0, KITTY_DAILY_LIMIT - used)} left today. Giving and taking share the same ${KITTY_DAILY_LIMIT} a day, and it resets at midnight UTC.`,ephemeral:true});
 
       await interaction.deferReply();
       const rec = kittyPoints.get(target.id) || { points: 0, name: target.username };
-      rec.points += give ? amount : -amount;
+      rec.points += giving ? amount : -amount;
       rec.name = target.username;
       kittyPoints.set(target.id, rec);
-      kittyDaily.set(kpUser.id, { day: kittyDayKey(), used: used + amount });
+      if(!unlimited) kittyDaily.set(kpUser.id, { day: kittyDayKey(), used: used + amount });
       saveData();
+      const tier = kittyTier(amount);
       let image = null;
-      try{ image = await getKittyImage(give ? amount : -amount); }
+      try{ image = await getKittyImage(giving ? tier : -tier); }
       catch(e){ console.error("[kittypoints] image failed:", e.message); }
-      const payload = { content: `<@${kpUser.id}> ||${give ? "gave" : "took"}|| <@${target.id}>`, allowedMentions: { users: [target.id] } };
-      if(image) payload.files = [{ attachment: image.buf, name: `SPOILER_kitty_${give ? "plus" : "minus"}${amount}.${image.ext}` }];
+      const payload = { content: `<@${kpUser.id}> ||${giving ? "gave" : "took"}|| <@${target.id}>${amount !== tier && unlimited ? ` ||${amount}||` : ""}`, allowedMentions: { users: [target.id] } };
+      if(image) payload.files = [{ attachment: image.buf, name: `SPOILER_kitty_${giving ? "plus" : "minus"}${tier}.${image.ext}` }];
       return safeReply(interaction, payload);
+    }
+
+    if(cmd==="kittyowner"){
+      const sub = interaction.options.getSubcommand();
+      const target = interaction.options.getUser("user");
+      const amount = interaction.options.getInteger("amount");
+      if(target.bot) return safeReply(interaction,{content:"❌ Bots don't need kitty points.",ephemeral:true});
+      const rec = kittyPoints.get(target.id) || { points: 0, name: target.username };
+      const before = rec.points;
+      if(sub === "set") rec.points = amount;
+      else if(sub === "add") rec.points += amount;
+      else rec.points -= amount;
+      rec.name = target.username;
+      kittyPoints.set(target.id, rec);
+      saveData();
+      return safeReply(interaction,{content:`🐱 **${target.username}** now has **${rec.points}** kitty points (was ${before}).`,ephemeral:true,allowedMentions:{parse:[]}});
+    }
+
+    if(cmd==="serverowner"){
+      if(!inGuild) return safeReply(interaction,{content:"❌ Server only.",ephemeral:true});
+      if(!isTrueGuildOwner(interaction.guildId, interaction.user.id)) return safeReply(interaction,{content:"❌ Only the server owner can use this command.",ephemeral:true});
+      const sub = interaction.options.getSubcommand();
+      const list = serverOwnerAdds.get(interaction.guildId) || [];
+      if(sub === "list"){
+        const text = list.length ? list.map(id => `<@${id}>`).join("\n") : "_Nobody has been added yet._";
+        return safeReply(interaction,{content:`👑 **Added server owners (${list.length}/${SERVER_OWNER_ADD_LIMIT}):**\n${text}`,ephemeral:true,allowedMentions:{parse:[]}});
+      }
+      const target = interaction.options.getUser("user");
+      if(sub === "add"){
+        if(target.bot) return safeReply(interaction,{content:"❌ Bots can't be added.",ephemeral:true});
+        if(target.id === interaction.user.id) return safeReply(interaction,{content:"❌ You already own this server.",ephemeral:true});
+        if(list.includes(target.id)) return safeReply(interaction,{content:`ℹ️ <@${target.id}> has already been added.`,ephemeral:true,allowedMentions:{parse:[]}});
+        if(list.length >= SERVER_OWNER_ADD_LIMIT) return safeReply(interaction,{content:`❌ You can add up to ${SERVER_OWNER_ADD_LIMIT} people. Remove someone first.`,ephemeral:true});
+        serverOwnerAdds.set(interaction.guildId, [...list, target.id]);
+        saveData();
+        return safeReply(interaction,{content:`✅ <@${target.id}> can now use this server's owner commands.`,ephemeral:true,allowedMentions:{parse:[]}});
+      }
+      if(!list.includes(target.id)) return safeReply(interaction,{content:`ℹ️ <@${target.id}> isn't on the list.`,ephemeral:true,allowedMentions:{parse:[]}});
+      const next = list.filter(id => id !== target.id);
+      if(next.length) serverOwnerAdds.set(interaction.guildId, next);
+      else serverOwnerAdds.delete(interaction.guildId);
+      saveData();
+      return safeReply(interaction,{content:`✅ <@${target.id}> was removed from this server's owner list.`,ephemeral:true,allowedMentions:{parse:[]}});
+    }
+
+    if(cmd==="ghubfolder"){
+      const typed = interaction.options.getString("folder");
+      if(typed){
+        const result = setGlobalQuoteFolder(typed);
+        if(!result.ok) return safeReply(interaction,{content:`❌ ${result.reason}`,ephemeral:true});
+        return safeReply(interaction,{content:`✅ Global quotes will now upload to \`${result.folder}\`.`,ephemeral:true});
+      }
+      await interaction.deferReply({ephemeral:true});
+      const folders = await ghubListFolders();
+      return safeReply(interaction, ghubPanel(folders, null));
     }
 
     if(cmd==="minesweeper") return safeReply(interaction, msLobby(interaction.user.id));
@@ -12848,7 +13372,7 @@ if(cmd==="divorce"){
     if(cmd==="restart"){await safeReply(interaction,{content:"Restarting…",ephemeral:true});await saveDataAndCommitNow();process.exit(0);}
     if(cmd==="refreshcmds"){
       if(!interaction.guildId) return safeReply(interaction,{content:"Server only.",ephemeral:true});
-      const canTouchGlobal = isEffectiveOwner(interaction.user.id, "refreshcmds");
+      const canTouchGlobal = isEffectiveOwner(interaction.user.id, "refreshcmds", interaction.guildId);
       await safeReply(interaction,{content: canTouchGlobal ? "🔄 Re registering slash commands (guild + global)…" : "🔄 Re registering slash commands for this server…", ephemeral:true});
       try{
         await registerGuildCommands(interaction.guildId, true);
@@ -13300,7 +13824,7 @@ if(cmd==="divorce"){
     }
 
     if(cmd==="managememers"){
-      if(!OWNER_IDS.includes(interaction.user.id))
+      if(!canUseOwnerCmd(interaction, cmd))
         return safeReply(interaction,{content:"❌ Owner only.",ephemeral:true});
       const action = interaction.options.getString("action");
       const target = interaction.options.getUser("user")||null;
@@ -13364,7 +13888,7 @@ if(cmd==="divorce"){
 
     // ── /quotemanage - owner only, subcommands: library | trash-threshold ──────
     if(cmd==="quotemanage"){
-      if(!OWNER_IDS.includes(interaction.user.id))
+      if(!canUseOwnerCmd(interaction, cmd))
         return safeReply(interaction,{content:"❌ Owner only.",ephemeral:true});
       const sub = interaction.options.getSubcommand();
 
@@ -13383,7 +13907,8 @@ if(cmd==="divorce"){
         if(ch.type!=="GUILD_TEXT") return safeReply(interaction,{content:"❌ Please select a text channel.",ephemeral:true});
         reviewChannelId = ch.id;
         saveData();
-        return safeReply(interaction,{content:`✅ Global quote review channel set to <#${ch.id}>. All \`/requestupload\` submissions will go there.`,ephemeral:true});
+        await safeReply(interaction,{content:`✅ Global quote review channel set to <#${ch.id}>. All \`/requestupload\` submissions will go there.`,ephemeral:true});
+        return afterReviewChannelSet(interaction, ch);
       }
 
       // ── set-delete-channel subcommand ─────────────────────────────────────
@@ -13424,7 +13949,7 @@ if(cmd==="divorce"){
     }
 
     if(cmd==="quotelist"){
-      if(!OWNER_IDS.includes(interaction.user.id))
+      if(!canUseOwnerCmd(interaction, cmd))
         return safeReply(interaction,{content:"❌ Owner only.",ephemeral:true});
       await interaction.deferReply({ephemeral:true});
       try {
@@ -13450,7 +13975,7 @@ if(cmd==="divorce"){
     }
 
     if(cmd==="quotedelete"){
-      if(!OWNER_IDS.includes(interaction.user.id))
+      if(!canUseOwnerCmd(interaction, cmd))
         return safeReply(interaction,{content:"❌ Owner only.",ephemeral:true});
       const fileName = interaction.options.getString("filename").trim();
       await interaction.deferReply({ephemeral:true});
@@ -13814,7 +14339,7 @@ if(cmd==="divorce"){
 
     // ── /deleter: owner sets the flagged quote review channel ───────────────
     if(cmd==="deleter"||((cmd==="quotemanage")&&interaction.options.getSubcommand(false)==="set-delete-channel")){
-      if(!OWNER_IDS.includes(interaction.user.id))
+      if(!canUseOwnerCmd(interaction, cmd))
         return safeReply(interaction,{content:"❌ Owner only.",ephemeral:true});
       const ch = interaction.options.getChannel("channel");
       if(ch.type!=="GUILD_TEXT") return safeReply(interaction,{content:"❌ Please select a text channel.",ephemeral:true});
@@ -13881,13 +14406,13 @@ if(cmd==="divorce"){
 
     if(cmd==="sotd"){
       if(!inGuild) return safeReply(interaction,{content:"❌ Server only.",ephemeral:true});
-      if(!isGuildOwner(interaction.guildId, interaction.user.id)) return safeReply(interaction,{content:"❌ Server owner only.",ephemeral:true});
+      if(!canUseOwnerCmd(interaction, cmd)) return safeReply(interaction,{content:"❌ Server owner only.",ephemeral:true});
       return safeReply(interaction, buildSotdSetupStep(interaction.guild, interaction.guildId));
     }
 
     if(cmd==="sotd-playlist"){
       if(!inGuild) return safeReply(interaction,{content:"❌ Server only.",ephemeral:true});
-      if(!isGuildOwner(interaction.guildId, interaction.user.id)) return safeReply(interaction,{content:"❌ Server owner only.",ephemeral:true});
+      if(!canUseOwnerCmd(interaction, cmd)) return safeReply(interaction,{content:"❌ Server owner only.",ephemeral:true});
       const cfg = sotdConfig.get(interaction.guildId);
       const panel = buildSotdPlaylistPanel(interaction.guild, interaction.guildId);
       if(cfg?.playlists?.length){
@@ -13928,7 +14453,7 @@ if(cmd==="divorce"){
 
     if(cmd==="bansync"){
       if(!inGuild) return safeReply(interaction,{content:"❌ Server only.",ephemeral:true});
-      if(!isGuildOwner(interaction.guildId, interaction.user.id)) return safeReply(interaction,{content:"❌ Server owner only.",ephemeral:true});
+      if(!canUseOwnerCmd(interaction, cmd)) return safeReply(interaction,{content:"❌ Server owner only.",ephemeral:true});
       const myId = interaction.guildId;
       const action = interaction.options.getString("action");
       const otherId = (interaction.options.getString("server_id") || "").trim();
@@ -14018,7 +14543,7 @@ if(cmd==="divorce"){
     }
 
     if(cmd==="announcementsync"){
-      if(!OWNER_IDS.includes(interaction.user.id)) return safeReply(interaction,{content:"❌ Owner only.",ephemeral:true});
+      if(!canUseOwnerCmd(interaction, cmd)) return safeReply(interaction,{content:"❌ Owner only.",ephemeral:true});
       return safeReply(interaction, asyPanel());
     }
 
@@ -14086,7 +14611,7 @@ if(cmd==="divorce"){
 
     if(cmd==="deactivatetoggle"){
       if(!inGuild) return safeReply(interaction,{content:"❌ Server only.",ephemeral:true});
-      if(!isGuildOwner(interaction.guildId, interaction.user.id)) return safeReply(interaction,{content:"❌ Server owner only.",ephemeral:true});
+      if(!canUseOwnerCmd(interaction, cmd)) return safeReply(interaction,{content:"❌ Server owner only.",ephemeral:true});
       const me = interaction.guild.members.me;
       if(!me?.permissions.has("MANAGE_GUILD")) return safeReply(interaction,{content:"❌ I need the Manage Server permission for this.",ephemeral:true});
 
@@ -14206,17 +14731,18 @@ if(cmd==="divorce"){
 
     // ── /requester: owner sets the review channel ────────────────────────────
     if(cmd==="requester"||((cmd==="quotemanage")&&interaction.options.getSubcommand(false)==="set-review-channel")){
-      if(!OWNER_IDS.includes(interaction.user.id))
+      if(!canUseOwnerCmd(interaction, cmd))
         return safeReply(interaction,{content:"❌ Owner only.",ephemeral:true});
       const ch = interaction.options.getChannel("channel");
       if(ch.type!=="GUILD_TEXT") return safeReply(interaction,{content:"❌ Please select a text channel.",ephemeral:true});
       reviewChannelId = ch.id;
       saveData();
-      return safeReply(interaction,{content:`✅ Global quote review channel set to <#${ch.id}>. All \`/requestupload\` submissions will go there.`,ephemeral:true});
+      await safeReply(interaction,{content:`✅ Global quote review channel set to <#${ch.id}>. All \`/requestupload\` submissions will go there.`,ephemeral:true});
+      return afterReviewChannelSet(interaction, ch);
     }
 
     if(cmd==="emojisteal"){
-      if(!OWNER_IDS.includes(interaction.user.id))
+      if(!canUseOwnerCmd(interaction, cmd))
         return safeReply(interaction,{content:"❌ Owner only.",ephemeral:true});
       const serverIdInput = interaction.options.getString("server");
       const emojisInput   = interaction.options.getString("emojis");

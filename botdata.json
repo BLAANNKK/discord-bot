@@ -207,7 +207,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 405,
+        "xp": 417,
         "level": 6,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -3370,7 +3370,32 @@
       }
     }
   },
-  "minesweeperGames": [],
+  "minesweeperGames": [
+    {
+      "id": "mx86azhp6l",
+      "userId": "969280648667889764",
+      "name": "Royal V-",
+      "guildId": "1408975996715139084",
+      "channelId": "1413164224900763801",
+      "messageId": "1578188016575578206",
+      "mode": "beginner",
+      "w": 9,
+      "h": 9,
+      "mines": 10,
+      "mineMap": "011000000010000010000010001000000000000000000001000000100010000001000000000000000",
+      "state": "000111110000111120000000000000000000000000000000000000000000000000000000000000000",
+      "cursor": {
+        "x": 7,
+        "y": 1
+      },
+      "startedAt": 1796339769056,
+      "hints": 0,
+      "moves": 8,
+      "assisted": false,
+      "lastActive": 1796339791091,
+      "seedKey": null
+    }
+  ],
   "memers": [
     "1419803002771865722",
     "1259223683826712729",

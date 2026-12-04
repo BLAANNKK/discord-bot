@@ -79,15 +79,7 @@
   "boostChannels": [],
   "autoRoles": [],
   "shadowDelete": [],
-  "clankerify": [
-    [
-      "1048053656035020911:1254388539890860083",
-      {
-        "expiresAt": 1796390981399,
-        "mode": "stupid"
-      }
-    ]
-  ],
+  "clankerify": [],
   "theCountChannels": [],
   "reactionRoles": [],
   "dropdownRoleSets": [],
@@ -960,8 +952,8 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 396,
-        "level": 4,
+        "xp": 13,
+        "level": 5,
         "lastWorkTime": 0,
         "lastBegTime": 0,
         "lastCrimeTime": 0,
@@ -3851,12 +3843,15 @@
   "selfClankUsers": [
     [
       "1048053656035020911",
-      [
-        "1254388539890860083"
-      ]
+      []
     ]
   ],
-  "selfClankCooldown": [],
+  "selfClankCooldown": [
+    [
+      "1254388539890860083",
+      1796391581406
+    ]
+  ],
   "pendingReviews": [],
   "quoteGuildConfigs": [],
   "uploadCounters": {

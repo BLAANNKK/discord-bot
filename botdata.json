@@ -4023,16 +4023,16 @@
       "h": 5,
       "mines": 10,
       "mineMap": "0011111000000001000011011",
-      "state": "0002200111001110011100000",
+      "state": "0002200111101110011100022",
       "cursor": {
-        "x": 3,
+        "x": 0,
         "y": 4
       },
       "startedAt": 1796407296539,
       "hints": 0,
-      "moves": 14,
+      "moves": 26,
       "assisted": false,
-      "lastActive": 1796407328196,
+      "lastActive": 1796407411566,
       "seedKey": null
     }
   ],

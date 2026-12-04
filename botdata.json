@@ -192,7 +192,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 705,
+        "xp": 714,
         "level": 7,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -948,11 +948,11 @@
         "username": "krow.exx",
         "wins": 0,
         "gamesPlayed": 0,
-        "coins": 30,
+        "coins": 60,
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 148,
+        "xp": 160,
         "level": 5,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -4106,11 +4106,11 @@
     [
       "1213866609362604194",
       {
-        "name": "Krowexx",
-        "played": 5,
-        "won": 3,
-        "streak": 2,
-        "bestStreak": 2,
+        "name": "krow.exx",
+        "played": 6,
+        "won": 4,
+        "streak": 3,
+        "bestStreak": 3,
         "best": {
           "beginner": 372274
         },
@@ -4167,30 +4167,6 @@
       "moves": 137,
       "assisted": false,
       "lastActive": 1796420088899,
-      "seedKey": null
-    },
-    {
-      "id": "mx9hxthwh",
-      "userId": "1213866609362604194",
-      "name": "Krowexx",
-      "guildId": "1472162315414536332",
-      "channelId": "1578086122666328266",
-      "messageId": "1578521864404471951",
-      "mode": "beginner",
-      "w": 9,
-      "h": 9,
-      "mines": 10,
-      "mineMap": "001000000001100100000000100001000000010000000000000001000000000000000000010010000",
-      "state": "112111111112211211111111211112111111121111111111111112111111111111111111000121111",
-      "cursor": {
-        "x": 3,
-        "y": 8
-      },
-      "startedAt": 1796419758500,
-      "hints": 0,
-      "moves": 46,
-      "assisted": false,
-      "lastActive": 1796420128982,
       "seedKey": null
     }
   ],
@@ -4379,7 +4355,7 @@
         ],
         "intervalMinutes": 15,
         "locked": true,
-        "lastUpdate": 1796419291333
+        "lastUpdate": 1796420191353
       }
     ]
   ],

@@ -192,7 +192,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 616,
+        "xp": 623,
         "level": 7,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -952,7 +952,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 93,
+        "xp": 104,
         "level": 5,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -4107,10 +4107,10 @@
       "1213866609362604194",
       {
         "name": "Krowexx",
-        "played": 1,
-        "won": 0,
-        "streak": 0,
-        "bestStreak": 0,
+        "played": 2,
+        "won": 1,
+        "streak": 1,
+        "bestStreak": 1,
         "best": {},
         "dailyWins": 0
       }
@@ -4144,7 +4144,7 @@
   },
   "minesweeperGames": [
     {
-      "id": "mx9h16ea20",
+      "id": "mx9hdet6vs",
       "userId": "1213866609362604194",
       "name": "Krowexx",
       "guildId": "1472162315414536332",
@@ -4154,17 +4154,17 @@
       "w": 7,
       "h": 7,
       "mines": 7,
-      "mineMap": "1000010001010010000010000000000000001000000000000",
-      "state": "0011100102120121111121111111111111112111111111111",
+      "mineMap": null,
+      "state": "0000000000000000000000000000000000000000000000000",
       "cursor": {
-        "x": 4,
-        "y": 0
+        "x": 3,
+        "y": 3
       },
-      "startedAt": 1796418257942,
+      "startedAt": null,
       "hints": 0,
-      "moves": 32,
+      "moves": 0,
       "assisted": false,
-      "lastActive": 1796418689053,
+      "lastActive": 1796418801978,
       "seedKey": null
     }
   ],

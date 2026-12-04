@@ -183,7 +183,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 255,
+        "xp": 265,
         "level": 7,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -207,7 +207,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 483,
+        "xp": 505,
         "level": 6,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -1080,14 +1080,14 @@
     [
       "1529301472309678288",
       {
-        "username": "karakittymrrp",
+        "username": "4325687870238790",
         "wins": 0,
         "gamesPlayed": 0,
         "coins": 0,
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 55,
+        "xp": 64,
         "level": 6,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -3545,19 +3545,7 @@
   "trashcanVotes": [],
   "selfClankUsers": [],
   "selfClankCooldown": [],
-  "pendingReviews": [
-    [
-      "860083mx89ohdw",
-      {
-        "submitterId": "1254388539890860083",
-        "fileName": "1254388539890860083__image__IMG_1059.png",
-        "rawName": "IMG_1059.png",
-        "mediaKind": "image",
-        "guildId": "1048053656035020911",
-        "destFolder": null
-      }
-    ]
-  ],
+  "pendingReviews": [],
   "quoteGuildConfigs": [],
   "uploadCounters": {
     "quote": 15,

@@ -183,7 +183,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 244,
+        "xp": 255,
         "level": 7,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -3545,7 +3545,19 @@
   "trashcanVotes": [],
   "selfClankUsers": [],
   "selfClankCooldown": [],
-  "pendingReviews": [],
+  "pendingReviews": [
+    [
+      "860083mx89ohdw",
+      {
+        "submitterId": "1254388539890860083",
+        "fileName": "1254388539890860083__image__IMG_1059.png",
+        "rawName": "IMG_1059.png",
+        "mediaKind": "image",
+        "guildId": "1048053656035020911",
+        "destFolder": null
+      }
+    ]
+  ],
   "quoteGuildConfigs": [],
   "uploadCounters": {
     "quote": 15,

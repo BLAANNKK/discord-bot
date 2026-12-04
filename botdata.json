@@ -472,7 +472,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 239,
+        "xp": 244,
         "level": 6,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -544,7 +544,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 48,
+        "xp": 63,
         "level": 3,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -952,7 +952,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 20,
+        "xp": 28,
         "level": 5,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -3958,6 +3958,18 @@
         },
         "dailyWins": 0
       }
+    ],
+    [
+      "1213866609362604194",
+      {
+        "name": "Krowexx",
+        "played": 1,
+        "won": 0,
+        "streak": 0,
+        "bestStreak": 0,
+        "best": {},
+        "dailyWins": 0
+      }
     ]
   ],
   "minesweeperDaily": {
@@ -4009,30 +4021,6 @@
       "moves": 128,
       "assisted": false,
       "lastActive": 1796406128531,
-      "seedKey": null
-    },
-    {
-      "id": "mx9aiiinak",
-      "userId": "1213866609362604194",
-      "name": "Krowexx",
-      "guildId": "1472162315414536332",
-      "channelId": "1578086122666328266",
-      "messageId": "1578471293140082731",
-      "mode": "custom",
-      "w": 5,
-      "h": 5,
-      "mines": 10,
-      "mineMap": "0011111000000001000011011",
-      "state": "0002200111101110011100022",
-      "cursor": {
-        "x": 0,
-        "y": 4
-      },
-      "startedAt": 1796407296539,
-      "hints": 0,
-      "moves": 26,
-      "assisted": false,
-      "lastActive": 1796407411566,
       "seedKey": null
     }
   ],

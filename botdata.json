@@ -192,7 +192,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 566,
+        "xp": 577,
         "level": 7,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -4155,16 +4155,16 @@
       "h": 7,
       "mines": 7,
       "mineMap": "1000010001010010000010000000000000001000000000000",
-      "state": "0000000000000001111100111111011111100111110011111",
+      "state": "0000000000000021111121111111111111112111111111111",
       "cursor": {
-        "x": 3,
-        "y": 3
+        "x": 0,
+        "y": 1
       },
       "startedAt": 1796418257942,
       "hints": 0,
-      "moves": 1,
+      "moves": 20,
       "assisted": false,
-      "lastActive": 1796418257942,
+      "lastActive": 1796418438290,
       "seedKey": null
     }
   ],
@@ -4353,7 +4353,7 @@
         ],
         "intervalMinutes": 15,
         "locked": true,
-        "lastUpdate": 1796417491316
+        "lastUpdate": 1796418391330
       }
     ]
   ],

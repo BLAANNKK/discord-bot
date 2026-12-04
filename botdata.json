@@ -3894,12 +3894,7 @@
       []
     ]
   ],
-  "selfClankCooldown": [
-    [
-      "1254388539890860083",
-      1796391581406
-    ]
-  ],
+  "selfClankCooldown": [],
   "pendingReviews": [],
   "quoteGuildConfigs": [],
   "uploadCounters": {

@@ -688,7 +688,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 123,
+        "xp": 130,
         "level": 2,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -2440,7 +2440,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 73,
+        "xp": 81,
         "level": 2,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -4205,7 +4205,37 @@
       }
     ]
   ],
-  "serverStatsConfig": [],
+  "serverStatsConfig": [
+    [
+      "1440773513060290763",
+      {
+        "categoryId": "1578497552096043038",
+        "channels": [
+          {
+            "id": "1578497553861841037",
+            "type": "all",
+            "label": "All Members",
+            "emoji": ""
+          },
+          {
+            "id": "1578497555443097665",
+            "type": "humans",
+            "label": "Members",
+            "emoji": ""
+          },
+          {
+            "id": "1578497566423908465",
+            "type": "bots",
+            "label": "Bots",
+            "emoji": ""
+          }
+        ],
+        "intervalMinutes": 15,
+        "locked": true,
+        "lastUpdate": 1796413547122
+      }
+    ]
+  ],
   "boostHistory": [],
   "quoteUserVotes": []
 }

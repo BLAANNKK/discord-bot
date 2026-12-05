@@ -201,9 +201,12 @@
         "inventory": [],
         "marriedTo": null,
         "pendingProposal": null,
-        "imagesUploaded": 0,
+        "imagesUploaded": 2,
         "forceMarried": false,
-        "uploadedImages": []
+        "uploadedImages": [
+          "quote_19.png",
+          "quote_20.png"
+        ]
       }
     ],
     [
@@ -216,7 +219,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 675,
+        "xp": 683,
         "level": 8,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -1436,7 +1439,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 34,
+        "xp": 45,
         "level": 2,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -5028,33 +5031,10 @@
     ]
   ],
   "selfClankCooldown": [],
-  "pendingReviews": [
-    [
-      "860083mxazopzp",
-      {
-        "submitterId": "1254388539890860083",
-        "fileName": "1254388539890860083__image__IMG_1109.png",
-        "rawName": "IMG_1109.png",
-        "mediaKind": "image",
-        "guildId": "1048053656035020911",
-        "destFolder": null
-      }
-    ],
-    [
-      "860083mxazy235",
-      {
-        "submitterId": "1254388539890860083",
-        "fileName": "1254388539890860083__image__IMG_1113.png",
-        "rawName": "IMG_1113.png",
-        "mediaKind": "image",
-        "guildId": "1048053656035020911",
-        "destFolder": null
-      }
-    ]
-  ],
+  "pendingReviews": [],
   "quoteGuildConfigs": [],
   "uploadCounters": {
-    "quote": 18,
+    "quote": 20,
     "eardestroyer": 0,
     "eyebleacher": 0
   },

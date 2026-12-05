@@ -634,14 +634,14 @@
     [
       "1097143315004149830",
       {
-        "username": "petrichorence",
+        "username": "bathoryferid",
         "wins": 0,
         "gamesPlayed": 0,
         "coins": 0,
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 28,
+        "xp": 40,
         "level": 2,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -4403,6 +4403,30 @@
       "1461674850081968344",
       {
         "username": "0x_less11",
+        "wins": 0,
+        "gamesPlayed": 0,
+        "coins": 0,
+        "dailyStreak": 0,
+        "bestStreak": 0,
+        "lastDailyDate": "",
+        "xp": 13,
+        "level": 1,
+        "lastWorkTime": 0,
+        "lastBegTime": 0,
+        "lastCrimeTime": 0,
+        "lastRobTime": 0,
+        "inventory": [],
+        "marriedTo": null,
+        "pendingProposal": null,
+        "imagesUploaded": 0,
+        "forceMarried": false,
+        "uploadedImages": []
+      }
+    ],
+    [
+      "722058096217817138",
+      {
+        "username": "loneanqel",
         "wins": 0,
         "gamesPlayed": 0,
         "coins": 0,

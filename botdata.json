@@ -257,7 +257,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 130,
+        "xp": 136,
         "level": 2,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -499,7 +499,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 167,
+        "xp": 181,
         "level": 3,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -1171,7 +1171,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 34,
+        "xp": 42,
         "level": 1,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -4579,7 +4579,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 7,
+        "xp": 12,
         "level": 1,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -4809,9 +4809,9 @@
       "1254388539890860083",
       {
         "name": "BLANNNK",
-        "played": 12,
+        "played": 13,
         "won": 2,
-        "streak": 1,
+        "streak": 0,
         "bestStreak": 1,
         "best": {
           "beginner": 237397
@@ -4906,32 +4906,7 @@
       }
     }
   },
-  "minesweeperGames": [
-    {
-      "id": "mxay88w62g",
-      "userId": "1254388539890860083",
-      "name": "BLANNNK",
-      "guildId": "1472162315414536332",
-      "channelId": "1578086122666328266",
-      "messageId": "1578891961295831062",
-      "mode": "expert",
-      "w": 24,
-      "h": 16,
-      "mines": 80,
-      "mineMap": null,
-      "state": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
-      "cursor": {
-        "x": 12,
-        "y": 8
-      },
-      "startedAt": null,
-      "hints": 0,
-      "moves": 0,
-      "assisted": false,
-      "lastActive": 1796507580678,
-      "seedKey": null
-    }
-  ],
+  "minesweeperGames": [],
   "memers": [
     "1419803002771865722",
     "1259223683826712729",

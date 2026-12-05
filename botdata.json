@@ -1096,7 +1096,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 229,
+        "xp": 240,
         "level": 6,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -4657,7 +4657,7 @@
         ],
         "intervalMinutes": 15,
         "locked": true,
-        "lastUpdate": 1796468833729
+        "lastUpdate": 1796469733742
       }
     ]
   ],
@@ -4668,9 +4668,9 @@
         [
           "1529301472309678288",
           {
-            "count": 1,
+            "count": 2,
             "firstBoostAt": 1796468019381,
-            "lastBoostAt": 1796468019381
+            "lastBoostAt": 1796469638754
           }
         ]
       ]

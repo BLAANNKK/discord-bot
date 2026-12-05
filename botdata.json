@@ -499,8 +499,8 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 126,
-        "level": 2,
+        "xp": 0,
+        "level": 3,
         "lastWorkTime": 0,
         "lastBegTime": 0,
         "lastCrimeTime": 0,
@@ -4798,7 +4798,32 @@
     "690219723472109616"
   ],
   "quoteVotes": [],
-  "quoteVoteMessages": [],
+  "quoteVoteMessages": [
+    [
+      "1578859326326575198",
+      "quote_2.jpg"
+    ],
+    [
+      "1578859396320993350",
+      "quote_17.png"
+    ],
+    [
+      "1578859414494908558",
+      "quote_3.png"
+    ],
+    [
+      "1578859445583089785",
+      "quote_16.png"
+    ],
+    [
+      "1578859509890293760",
+      "quote_13.png"
+    ],
+    [
+      "1578859702626951219",
+      "quote_8.png"
+    ]
+  ],
   "favoritedQuotes": [],
   "userVoteStats": [],
   "userFlagStats": [],
@@ -4807,7 +4832,74 @@
   "deleterChannelId": "1550846932057071656",
   "emojiStealDestGuildId": null,
   "trashcanThreshold": 3,
-  "trashcanVotes": [],
+  "trashcanVotes": [
+    [
+      "1578859326326575198",
+      {
+        "filename": "quote_2.jpg",
+        "voters": [],
+        "guildId": "1510645922604781821",
+        "channelId": "1521635075148484771",
+        "sentToDeleter": false,
+        "type": "quote"
+      }
+    ],
+    [
+      "1578859396320993350",
+      {
+        "filename": "quote_17.png",
+        "voters": [],
+        "guildId": "1510645922604781821",
+        "channelId": "1521635075148484771",
+        "sentToDeleter": false,
+        "type": "quote"
+      }
+    ],
+    [
+      "1578859414494908558",
+      {
+        "filename": "quote_3.png",
+        "voters": [],
+        "guildId": "1510645922604781821",
+        "channelId": "1521635075148484771",
+        "sentToDeleter": false,
+        "type": "quote"
+      }
+    ],
+    [
+      "1578859445583089785",
+      {
+        "filename": "quote_16.png",
+        "voters": [],
+        "guildId": "1510645922604781821",
+        "channelId": "1521635075148484771",
+        "sentToDeleter": false,
+        "type": "quote"
+      }
+    ],
+    [
+      "1578859509890293760",
+      {
+        "filename": "quote_13.png",
+        "voters": [],
+        "guildId": "1510645922604781821",
+        "channelId": "1521635075148484771",
+        "sentToDeleter": false,
+        "type": "quote"
+      }
+    ],
+    [
+      "1578859702626951219",
+      {
+        "filename": "quote_8.png",
+        "voters": [],
+        "guildId": "1510645922604781821",
+        "channelId": "1521635075148484771",
+        "sentToDeleter": false,
+        "type": "quote"
+      }
+    ]
+  ],
   "selfClankUsers": [
     [
       "1048053656035020911",

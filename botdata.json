@@ -216,7 +216,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 681,
+        "xp": 692,
         "level": 7,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -4033,6 +4033,13 @@
       {
         "points": 200,
         "name": "hengtism"
+      }
+    ],
+    [
+      "1458962572660445236",
+      {
+        "points": 10,
+        "name": "stringer3629"
       }
     ]
   ],

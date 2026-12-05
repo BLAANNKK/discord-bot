@@ -192,7 +192,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 840,
+        "xp": 849,
         "level": 8,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -1436,8 +1436,8 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 49,
-        "level": 1,
+        "xp": 16,
+        "level": 2,
         "lastWorkTime": 0,
         "lastBegTime": 0,
         "lastCrimeTime": 0,
@@ -5060,6 +5060,17 @@
         "submitterId": "1254388539890860083",
         "fileName": "1254388539890860083__image__IMG_1109.png",
         "rawName": "IMG_1109.png",
+        "mediaKind": "image",
+        "guildId": "1048053656035020911",
+        "destFolder": null
+      }
+    ],
+    [
+      "860083mxazy235",
+      {
+        "submitterId": "1254388539890860083",
+        "fileName": "1254388539890860083__image__IMG_1113.png",
+        "rawName": "IMG_1113.png",
         "mediaKind": "image",
         "guildId": "1048053656035020911",
         "destFolder": null

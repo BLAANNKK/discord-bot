@@ -204,7 +204,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 282,
+        "xp": 293,
         "level": 9,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -330,7 +330,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 9,
+        "xp": 16,
         "level": 5,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -522,7 +522,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 114,
+        "xp": 126,
         "level": 4,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -1122,7 +1122,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 801,
+        "xp": 807,
         "level": 7,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -1131,11 +1131,12 @@
         "inventory": [],
         "marriedTo": null,
         "pendingProposal": null,
-        "imagesUploaded": 2,
+        "imagesUploaded": 3,
         "forceMarried": false,
         "uploadedImages": [
           "quote_27.png",
-          "quote_30.png"
+          "quote_30.png",
+          "quote_32.png"
         ]
       }
     ],
@@ -5290,33 +5291,10 @@
     ]
   ],
   "selfClankCooldown": [],
-  "pendingReviews": [
-    [
-      "678288mxc28i0j",
-      {
-        "submitterId": "1529301472309678288",
-        "fileName": "1529301472309678288__image__5de14fda_9b42_4082_bd63_7fe942e72713.png",
-        "rawName": "5de14fda_9b42_4082_bd63_7fe942e72713.png",
-        "mediaKind": "image",
-        "guildId": "1048053656035020911",
-        "destFolder": null
-      }
-    ],
-    [
-      "860083mxc2momm",
-      {
-        "submitterId": "1254388539890860083",
-        "fileName": "1254388539890860083__image__Untitled___3_December_2026_18.02.52.png",
-        "rawName": "Untitled___3_December_2026_18.02.52.png",
-        "mediaKind": "image",
-        "guildId": "1048053656035020911",
-        "destFolder": null
-      }
-    ]
-  ],
+  "pendingReviews": [],
   "quoteGuildConfigs": [],
   "uploadCounters": {
-    "quote": 31,
+    "quote": 32,
     "eardestroyer": 0,
     "eyebleacher": 0
   },

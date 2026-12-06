@@ -201,12 +201,13 @@
         "inventory": [],
         "marriedTo": null,
         "pendingProposal": null,
-        "imagesUploaded": 3,
+        "imagesUploaded": 4,
         "forceMarried": false,
         "uploadedImages": [
           "quote_19.png",
           "quote_20.png",
-          "quote_21.png"
+          "quote_21.png",
+          "quote_23.png"
         ]
       }
     ],
@@ -5048,22 +5049,10 @@
     ]
   ],
   "selfClankCooldown": [],
-  "pendingReviews": [
-    [
-      "860083mxb3x8se",
-      {
-        "submitterId": "1254388539890860083",
-        "fileName": "1254388539890860083__image__quote_1578931951337738294.png",
-        "rawName": "quote_1578931951337738294.png",
-        "mediaKind": "image",
-        "guildId": "1048053656035020911",
-        "destFolder": null
-      }
-    ]
-  ],
+  "pendingReviews": [],
   "quoteGuildConfigs": [],
   "uploadCounters": {
-    "quote": 22,
+    "quote": 23,
     "eardestroyer": 0,
     "eyebleacher": 0
   },

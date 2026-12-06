@@ -5199,8 +5199,23 @@
   ],
   "favoritedQuotes": [],
   "userVoteStats": [],
-  "userFlagStats": [],
-  "pendingFlagDeleters": [],
+  "userFlagStats": [
+    [
+      "969280648667889764",
+      {
+        "flagged": 1,
+        "deleted": 0
+      }
+    ]
+  ],
+  "pendingFlagDeleters": [
+    [
+      "quote_32.png",
+      [
+        "969280648667889764"
+      ]
+    ]
+  ],
   "reviewChannelId": "1503045026866004071",
   "deleterChannelId": "1550846932057071656",
   "emojiStealDestGuildId": null,

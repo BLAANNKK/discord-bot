@@ -212,13 +212,14 @@
         "inventory": [],
         "marriedTo": null,
         "pendingProposal": null,
-        "imagesUploaded": 4,
+        "imagesUploaded": 5,
         "forceMarried": false,
         "uploadedImages": [
           "quote_19.png",
           "quote_20.png",
           "quote_21.png",
-          "quote_23.png"
+          "quote_23.png",
+          "quote_25.png"
         ]
       }
     ],
@@ -232,7 +233,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 1098,
+        "xp": 1109,
         "level": 8,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -241,7 +242,7 @@
         "inventory": [],
         "marriedTo": null,
         "pendingProposal": null,
-        "imagesUploaded": 18,
+        "imagesUploaded": 19,
         "forceMarried": false,
         "uploadedImages": [
           "quote_1.jpg",
@@ -261,7 +262,8 @@
           "quote_15.jpg",
           "quote_16.png",
           "quote_18.png",
-          "quote_22.png"
+          "quote_22.png",
+          "quote_26.png"
         ]
       }
     ],
@@ -973,7 +975,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 379,
+        "xp": 391,
         "level": 5,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -1117,7 +1119,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 472,
+        "xp": 478,
         "level": 7,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -1213,7 +1215,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 127,
+        "xp": 134,
         "level": 2,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -5210,22 +5212,10 @@
     ]
   ],
   "selfClankCooldown": [],
-  "pendingReviews": [
-    [
-      "889764mxbts32w",
-      {
-        "submitterId": "969280648667889764",
-        "fileName": "969280648667889764__image__55ee328d_3ef3_4c89_85e6_c2dbfbdb9ac2.png",
-        "rawName": "55ee328d_3ef3_4c89_85e6_c2dbfbdb9ac2.png",
-        "mediaKind": "image",
-        "guildId": "1048053656035020911",
-        "destFolder": null
-      }
-    ]
-  ],
+  "pendingReviews": [],
   "quoteGuildConfigs": [],
   "uploadCounters": {
-    "quote": 24,
+    "quote": 26,
     "eardestroyer": 0,
     "eyebleacher": 0
   },

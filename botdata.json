@@ -165,7 +165,23 @@
   ],
   "userInstalls": [],
   "featureBlacklist": [],
-  "tempOwnerGrants": [],
+  "tempOwnerGrants": [
+    [
+      "1391972162285604966",
+      {
+        "userId": "1391972162285604966",
+        "guildId": null,
+        "commands": [
+          "botstats",
+          "jarvisenhance"
+        ],
+        "features": [],
+        "expiresAt": null,
+        "grantedBy": "969280648667889764",
+        "grantedAt": 1796580222536
+      }
+    ]
+  ],
   "scores": [
     [
       "1391972162285604966",

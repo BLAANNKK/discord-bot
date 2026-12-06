@@ -192,7 +192,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 926,
+        "xp": 938,
         "level": 8,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -219,7 +219,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 839,
+        "xp": 866,
         "level": 8,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -285,7 +285,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 8,
+        "xp": 19,
         "level": 6,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -1439,7 +1439,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 106,
+        "xp": 112,
         "level": 2,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -4946,6 +4946,10 @@
     [
       "1578859702626951219",
       "quote_8.png"
+    ],
+    [
+      "1578929140688752640",
+      "quote_14.jpg"
     ]
   ],
   "favoritedQuotes": [],
@@ -5022,6 +5026,17 @@
         "sentToDeleter": false,
         "type": "quote"
       }
+    ],
+    [
+      "1578929140688752640",
+      {
+        "filename": "quote_14.jpg",
+        "voters": [],
+        "guildId": "1048053656035020911",
+        "channelId": "1503045026866004071",
+        "sentToDeleter": false,
+        "type": "quote"
+      }
     ]
   ],
   "selfClankUsers": [
@@ -5031,7 +5046,19 @@
     ]
   ],
   "selfClankCooldown": [],
-  "pendingReviews": [],
+  "pendingReviews": [
+    [
+      "860083mxb3hq4y",
+      {
+        "submitterId": "1254388539890860083",
+        "fileName": "1254388539890860083__image__IMG_1116.png",
+        "rawName": "IMG_1116.png",
+        "mediaKind": "image",
+        "guildId": "1048053656035020911",
+        "destFolder": null
+      }
+    ]
+  ],
   "quoteGuildConfigs": [],
   "uploadCounters": {
     "quote": 20,

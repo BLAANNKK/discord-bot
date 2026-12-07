@@ -255,7 +255,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 952,
+        "xp": 959,
         "level": 9,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -542,7 +542,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 209,
+        "xp": 215,
         "level": 4,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -1142,7 +1142,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 972,
+        "xp": 977,
         "level": 8,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -2107,7 +2107,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 163,
+        "xp": 168,
         "level": 4,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -5271,10 +5271,10 @@
     [
       "969280648667889764",
       {
-        "name": "Royal V-",
-        "played": 6,
+        "name": "royalvmusic",
+        "played": 7,
         "won": 3,
-        "streak": 2,
+        "streak": 0,
         "bestStreak": 2,
         "best": {
           "beginner": 122506
@@ -5401,32 +5401,7 @@
       }
     }
   },
-  "minesweeperGames": [
-    {
-      "id": "mxdkrm968d",
-      "userId": "969280648667889764",
-      "name": "Royal V-",
-      "guildId": "1510645922604781821",
-      "channelId": "1521635075148484771",
-      "messageId": "1579557967324250187",
-      "mode": "intermediate",
-      "w": 16,
-      "h": 16,
-      "mines": 40,
-      "mineMap": "0000000001000000000000001000001000000010000000010001010000100000000001000001110000100001100101001000000010000011000001000010000000000000000000110000000000000000000000000000001010001000001100100000000000010010101000000000101000000001000010000000100000000000",
-      "state": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000001110000000000111111100011100111112111101110011111111111111001111111111111100111111111111110001110111110000000111111111100000000111111111000000011110111100000000000011110000",
-      "cursor": {
-        "x": 5,
-        "y": 6
-      },
-      "startedAt": 1796666372237,
-      "hints": 0,
-      "moves": 9,
-      "assisted": false,
-      "lastActive": 1796666404914,
-      "seedKey": null
-    }
-  ],
+  "minesweeperGames": [],
   "memers": [
     "1419803002771865722",
     "1259223683826712729",
@@ -5739,7 +5714,7 @@
         ],
         "intervalMinutes": 15,
         "locked": true,
-        "lastUpdate": 1796665573140
+        "lastUpdate": 1796666473147
       }
     ]
   ],

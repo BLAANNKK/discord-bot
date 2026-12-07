@@ -223,7 +223,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 753,
+        "xp": 766,
         "level": 9,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -1142,7 +1142,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 369,
+        "xp": 382,
         "level": 8,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -1242,7 +1242,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 183,
+        "xp": 192,
         "level": 3,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -5431,7 +5431,19 @@
     ]
   ],
   "selfClankCooldown": [],
-  "pendingReviews": [],
+  "pendingReviews": [
+    [
+      "678288mxcwxcvg",
+      {
+        "submitterId": "1529301472309678288",
+        "fileName": "1529301472309678288__image__6ded7dcb_576c_4805_9162_faa235950f92.png",
+        "rawName": "6ded7dcb_576c_4805_9162_faa235950f92.png",
+        "mediaKind": "image",
+        "guildId": "1048053656035020911",
+        "destFolder": null
+      }
+    ]
+  ],
   "quoteGuildConfigs": [],
   "uploadCounters": {
     "quote": 34,

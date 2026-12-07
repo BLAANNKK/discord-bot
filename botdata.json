@@ -157,8 +157,8 @@
       "1515972755424673902",
       {
         "guildId": "1048053656035020911",
-        "count": 19,
-        "lastUserId": "1391972162285604966",
+        "count": 21,
+        "lastUserId": "1529301472309678288",
         "highScore": 46
       }
     ]
@@ -223,7 +223,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 1051,
+        "xp": 1059,
         "level": 9,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -782,7 +782,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 84,
+        "xp": 99,
         "level": 3,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -998,7 +998,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 236,
+        "xp": 246,
         "level": 6,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -1135,14 +1135,14 @@
     [
       "1529301472309678288",
       {
-        "username": "4325687870238790",
+        "username": "karakittymrrp",
         "wins": 0,
         "gamesPlayed": 0,
         "coins": 0,
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 768,
+        "xp": 777,
         "level": 8,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -5037,7 +5037,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 20,
+        "xp": 42,
         "level": 1,
         "lastWorkTime": 0,
         "lastBegTime": 0,

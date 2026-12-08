@@ -248,7 +248,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 657,
+        "xp": 666,
         "level": 10,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -280,7 +280,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 161,
+        "xp": 176,
         "level": 10,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -289,7 +289,7 @@
         "inventory": [],
         "marriedTo": null,
         "pendingProposal": null,
-        "imagesUploaded": 20,
+        "imagesUploaded": 21,
         "forceMarried": false,
         "uploadedImages": [
           "quote_1.jpg",
@@ -311,7 +311,8 @@
           "quote_18.png",
           "quote_22.png",
           "quote_26.png",
-          "quote_28.png"
+          "quote_28.png",
+          "quote_37.png"
         ]
       }
     ],
@@ -5835,7 +5836,7 @@
   "pendingReviews": [],
   "quoteGuildConfigs": [],
   "uploadCounters": {
-    "quote": 36,
+    "quote": 37,
     "eardestroyer": 0,
     "eyebleacher": 0
   },

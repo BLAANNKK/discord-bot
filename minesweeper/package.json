@@ -1,0 +1,8 @@
+{
+  "name": "royalbot-minesweeper-activity",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "vite", "build": "vite build" },
+  "dependencies": { "@discord/embedded-app-sdk": "^1.4.0" },
+  "devDependencies": { "vite": "^5.4.0" }
+}

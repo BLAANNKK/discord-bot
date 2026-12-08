@@ -95,19 +95,7 @@
   "boostChannels": [],
   "autoRoles": [],
   "shadowDelete": [],
-  "clankerify": [
-    [
-      "867435618748989481:969280648667889764",
-      {
-        "expiresAt": 1796704902520,
-        "mode": null,
-        "ownerClanked": true,
-        "impersonateAsUserId": "534139174647758848",
-        "impersonateName": null,
-        "impersonateAvatarURL": null
-      }
-    ]
-  ],
+  "clankerify": [],
   "theCountChannels": [],
   "reactionRoles": [],
   "dropdownRoleSets": [],
@@ -555,7 +543,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 388,
+        "xp": 398,
         "level": 8,
         "lastWorkTime": 0,
         "lastBegTime": 0,

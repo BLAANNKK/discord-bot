@@ -282,7 +282,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 233,
+        "xp": 246,
         "level": 10,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -1179,14 +1179,15 @@
         "inventory": [],
         "marriedTo": null,
         "pendingProposal": null,
-        "imagesUploaded": 5,
+        "imagesUploaded": 6,
         "forceMarried": false,
         "uploadedImages": [
           "quote_27.png",
           "quote_30.png",
           "quote_32.png",
           "quote_35.png",
-          "quote_36.png"
+          "quote_36.png",
+          "quote_40.png"
         ]
       }
     ],
@@ -5859,22 +5860,10 @@
     ]
   ],
   "selfClankCooldown": [],
-  "pendingReviews": [
-    [
-      "678288mxez3bxn",
-      {
-        "submitterId": "1529301472309678288",
-        "fileName": "1529301472309678288__image__8c353e51_a2bc_416a_870f_6710bb8acf21.png",
-        "rawName": "8c353e51_a2bc_416a_870f_6710bb8acf21.png",
-        "mediaKind": "image",
-        "guildId": "1048053656035020911",
-        "destFolder": null
-      }
-    ]
-  ],
+  "pendingReviews": [],
   "quoteGuildConfigs": [],
   "uploadCounters": {
-    "quote": 39,
+    "quote": 40,
     "eardestroyer": 0,
     "eyebleacher": 0
   },

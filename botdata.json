@@ -74,8 +74,24 @@
   "ticketConfigs": [],
   "openTickets": [],
   "guildChannels": [],
-  "welcomeChannels": [],
-  "leaveChannels": [],
+  "welcomeChannels": [
+    [
+      "1048053656035020911",
+      {
+        "channelId": "1532454190947893599",
+        "message": "Welcome {user} to the official respawn raccoon discord server! You are the {count}th member!"
+      }
+    ]
+  ],
+  "leaveChannels": [
+    [
+      "1048053656035020911",
+      {
+        "channelId": "1532454190947893599",
+        "message": "{user} just left the server"
+      }
+    ]
+  ],
   "boostChannels": [],
   "autoRoles": [],
   "shadowDelete": [],
@@ -4852,7 +4868,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 34,
+        "xp": 49,
         "level": 2,
         "lastWorkTime": 0,
         "lastBegTime": 0,

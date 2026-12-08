@@ -2,7 +2,7 @@ name: Deploy Minesweeper Activity
 on:
   push:
     branches: [main]
-    paths: ["minesweeper-activity/**"]
+    paths: ["minesweeper/**"]
   workflow_dispatch:
 permissions: { contents: read, pages: write, id-token: write }
 concurrency: { group: pages, cancel-in-progress: true }
@@ -17,8 +17,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - run: npm install && npm run build
-        working-directory: minesweeper-activity
+        working-directory: minesweeper
       - uses: actions/upload-pages-artifact@v3
-        with: { path: minesweeper-activity/dist }
+        with: { path: minesweeper/dist }
       - id: d
         uses: actions/deploy-pages@v4

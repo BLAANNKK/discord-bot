@@ -248,7 +248,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 818,
+        "xp": 834,
         "level": 10,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -257,7 +257,7 @@
         "inventory": [],
         "marriedTo": null,
         "pendingProposal": null,
-        "imagesUploaded": 7,
+        "imagesUploaded": 8,
         "forceMarried": false,
         "uploadedImages": [
           "quote_19.png",
@@ -266,7 +266,8 @@
           "quote_23.png",
           "quote_25.png",
           "quote_29.png",
-          "quote_33.png"
+          "quote_33.png",
+          "quote_38.png"
         ]
       }
     ],
@@ -5860,7 +5861,7 @@
   "pendingReviews": [],
   "quoteGuildConfigs": [],
   "uploadCounters": {
-    "quote": 37,
+    "quote": 38,
     "eardestroyer": 0,
     "eyebleacher": 0
   },

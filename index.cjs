@@ -5499,7 +5499,90 @@ async function getJoke(){try{const d=await fetchJson("https://official-joke-api.
 async function getTrivia(){try{const d=await fetchJson("https://opentdb.com/api.php?amount=1&type=multiple");const q=d?.results?.[0];if(!q)return null;const answers=[...q.incorrect_answers,q.correct_answer].sort(()=>Math.random()-0.5);return{question:q.question.replace(/&quot;/g,'"').replace(/&#039;/g,"'").replace(/&amp;/g,"&"),answers,correct:q.correct_answer};}catch{return null;}}
 async function getUserAppInstalls(){return new Promise(resolve=>{const req=https.request({hostname:"discord.com",port:443,path:`/api/v10/applications/${CLIENT_ID}`,method:"GET",headers:{Authorization:`Bot ${TOKEN}`}},res=>{let body="";res.on("data",c=>body+=c);res.on("end",()=>{try{const j=JSON.parse(body);resolve(j.approximate_user_install_count??"N/A");}catch{resolve("N/A");}});});req.on("error",()=>resolve("N/A"));req.end();});}
 
-http.createServer((req,res)=>{res.writeHead(200);res.end("OK");}).listen(3000);
+// ── Minesweeper Activity backend (auth, stats, skins) ──
+const MS_SKIN_NEED = { meadow:0, classic:3, midnight:10, candy:25 };   // keep in sync with src/main.js
+const MS_MIN_MS    = { beginner:1500, intermediate:6000, expert:12000 }; // reject impossible win times
+const MS_DIST      = path.join(__dirname, "minesweeper-activity", "dist");
+const MS_MIME      = { ".html":"text/html", ".js":"text/javascript", ".css":"text/css", ".svg":"image/svg+xml", ".png":"image/png", ".json":"application/json", ".woff2":"font/woff2" };
+const msAuthCache  = new Map(); // access_token -> { id, name, exp }
+
+async function msAuth(req) {
+  const tok = (req.headers.authorization || "").replace(/^Bearer /, "");
+  if (!tok) return null;
+  const hit = msAuthCache.get(tok);
+  if (hit && hit.exp > Date.now()) return hit;
+  const r = await fetch("https://discord.com/api/v10/users/@me", { headers: { Authorization: `Bearer ${tok}` } });
+  if (!r.ok) return null;
+  const u = await r.json();
+  const entry = { id: u.id, name: u.global_name || u.username, exp: Date.now() + 5 * 60 * 1000 };
+  msAuthCache.set(tok, entry);
+  if (msAuthCache.size > 500) msAuthCache.delete(msAuthCache.keys().next().value);
+  return entry;
+}
+function msReadJson(req) {
+  return new Promise((resolve, reject) => {
+    let b = ""; req.on("data", c => { b += c; if (b.length > 10000) { reject(new Error("too big")); req.destroy(); } });
+    req.on("end", () => { try { resolve(JSON.parse(b || "{}")); } catch (e) { reject(e); } });
+    req.on("error", reject);
+  });
+}
+function msJson(res, code, obj) { res.writeHead(code, { "Content-Type": "application/json" }); res.end(JSON.stringify(obj)); }
+function msPublicStats(st) { return { played: st.played, won: st.won, streak: st.streak, bestStreak: st.bestStreak, best: st.best || {}, dailyWins: st.dailyWins || 0 }; }
+
+async function msApi(req, res, url) {
+  if (url === "/api/token" && req.method === "POST") {
+    const { code } = await msReadJson(req);
+    const r = await fetch("https://discord.com/api/oauth2/token", {
+      method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ client_id: CLIENT_ID, client_secret: process.env.CLIENT_SECRET || "", grant_type: "authorization_code", code: String(code || "") }),
+    });
+    const d = await r.json();
+    return msJson(res, r.ok ? 200 : 400, r.ok ? { access_token: d.access_token } : { error: "token_exchange_failed" });
+  }
+  const user = await msAuth(req);
+  if (!user) return msJson(res, 401, { error: "unauthorized" });
+  const st = msGetStats(user.id, user.name);
+  if (url === "/api/ms/me" && req.method === "GET") {
+    return msJson(res, 200, { name: user.name, skin: st.skin || "meadow", stats: msPublicStats(st) });
+  }
+  if (url === "/api/ms/skin" && req.method === "POST") {
+    const { skin } = await msReadJson(req);
+    if (!(skin in MS_SKIN_NEED) || st.won < MS_SKIN_NEED[skin]) return msJson(res, 403, { error: "locked" });
+    st.skin = skin; saveData();
+    return msJson(res, 200, { skin });
+  }
+  if (url === "/api/ms/result" && req.method === "POST") {
+    const { mode, won, ms } = await msReadJson(req);
+    if (!MS_PRESETS[mode] || typeof ms !== "number" || ms < 0 || ms > 6 * 3600 * 1000) return msJson(res, 400, { error: "bad_request" });
+    if (won && ms < MS_MIN_MS[mode]) return msJson(res, 400, { error: "implausible_time" });
+    const before = Object.keys(MS_SKIN_NEED).filter(k => MS_SKIN_NEED[k] <= st.won);
+    const now = Date.now();
+    const out = msFinish({ userId: user.id, name: user.name, mode, status: won ? "won" : "lost", assisted: false, seedKey: null, startedAt: now - ms, endedAt: now });
+    saveData(); // writes botdata.json and queues the GitHub commit
+    const unlocked = Object.keys(MS_SKIN_NEED).filter(k => MS_SKIN_NEED[k] <= st.won && !before.includes(k));
+    return msJson(res, 200, { stats: msPublicStats(st), newBest: out.newBest, reward: out.reward, unlocked: unlocked.map(k => k[0].toUpperCase() + k.slice(1)) });
+  }
+  return msJson(res, 404, { error: "not_found" });
+}
+
+http.createServer(async (req, res) => {
+  try {
+    const url = (req.url || "/").split("?")[0];
+    if (url.startsWith("/api/")) return await msApi(req, res, url);
+    // static Activity files; "/" doubles as the keep-alive "OK" if the build isn't there yet
+    let file = path.normalize(path.join(MS_DIST, url === "/" ? "index.html" : url));
+    if (!file.startsWith(MS_DIST) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
+      if (url === "/") { res.writeHead(200); return res.end("OK"); }
+      res.writeHead(404); return res.end("Not found");
+    }
+    res.writeHead(200, { "Content-Type": MS_MIME[path.extname(file)] || "application/octet-stream" });
+    fs.createReadStream(file).pipe(res);
+  } catch (e) {
+    console.error("activity http error:", e.message);
+    if (!res.headersSent) msJson(res, 500, { error: "server_error" });
+  }
+}).listen(3000);
+
 setInterval(()=>{http.get("http://localhost:3000",()=>{}).on("error",()=>{});},4*60*1000);
 
 setInterval(async()=>{
@@ -7019,7 +7102,7 @@ function buildCommands(){
     {name:"ghubfolder", description:"[Owner] Choose the GitHub folder global quotes upload to", options:[
       {name:"folder", description:"Type a folder name (leave blank to pick from a list)", type:3, required:false, max_length:40},
     ]},
-    {name:"minesweeper", description:"Bosnia Simulator"},
+    {name:"minesweeper", description:"Play Minesweeper (opens the Activity)"},
     {name:"announcementsync", description:"[Owner] Sync channels and roles between servers"},
     {name:"limitedrole", description:"[Manage Server] Cap how many people can hold a role at once",options:[
       {name:"role", description:"The role to limit", type:8, required:true},
@@ -13096,7 +13179,15 @@ if(cmd==="divorce"){
       return safeReply(interaction, ghubPanel(folders, null));
     }
 
-    if(cmd==="minesweeper") return safeReply(interaction, msLobby(interaction.user.id));
+    if(cmd==="minesweeper"){
+      // Launch the Minesweeper Activity (callback type 12); fall back to the old in-chat lobby if that fails.
+      try{
+        const r = await discordRequest("POST", `/api/v10/interactions/${interaction.id}/${interaction.token}/callback`, {type:12});
+        if(r && r.status >= 200 && r.status < 300) return;
+        console.error("[minesweeper] launch activity failed:", r && r.status, r && String(r.body).slice(0,200));
+      }catch(e){ console.error("[minesweeper] launch activity error:", e.message); }
+      return safeReply(interaction, msLobby(interaction.user.id));
+    }
 
     if(cmd==="score"){
       const u=interaction.options.getUser("user")||interaction.user;

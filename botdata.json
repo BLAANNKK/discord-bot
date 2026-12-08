@@ -248,7 +248,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 499,
+        "xp": 520,
         "level": 10,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -375,7 +375,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 485,
+        "xp": 499,
         "level": 5,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -1167,7 +1167,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 15,
+        "xp": 33,
         "level": 9,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -5807,7 +5807,19 @@
     ]
   ],
   "selfClankCooldown": [],
-  "pendingReviews": [],
+  "pendingReviews": [
+    [
+      "678288mxepiluk",
+      {
+        "submitterId": "1529301472309678288",
+        "fileName": "1529301472309678288__image__52cbcec6_9d02_475d_bc01_7394b7bc530e.png",
+        "rawName": "52cbcec6_9d02_475d_bc01_7394b7bc530e.png",
+        "mediaKind": "image",
+        "guildId": "1048053656035020911",
+        "destFolder": null
+      }
+    ]
+  ],
   "quoteGuildConfigs": [],
   "uploadCounters": {
     "quote": 35,

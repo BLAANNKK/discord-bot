@@ -257,7 +257,7 @@
         "inventory": [],
         "marriedTo": null,
         "pendingProposal": null,
-        "imagesUploaded": 8,
+        "imagesUploaded": 9,
         "forceMarried": false,
         "uploadedImages": [
           "quote_19.png",
@@ -267,7 +267,8 @@
           "quote_25.png",
           "quote_29.png",
           "quote_33.png",
-          "quote_38.png"
+          "quote_38.png",
+          "quote_39.png"
         ]
       }
     ],
@@ -5861,7 +5862,7 @@
   "pendingReviews": [],
   "quoteGuildConfigs": [],
   "uploadCounters": {
-    "quote": 38,
+    "quote": 39,
     "eardestroyer": 0,
     "eyebleacher": 0
   },

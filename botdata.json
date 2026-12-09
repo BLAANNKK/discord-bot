@@ -257,7 +257,7 @@
         "inventory": [],
         "marriedTo": null,
         "pendingProposal": null,
-        "imagesUploaded": 9,
+        "imagesUploaded": 10,
         "forceMarried": false,
         "uploadedImages": [
           "quote_19.png",
@@ -268,7 +268,8 @@
           "quote_29.png",
           "quote_33.png",
           "quote_38.png",
-          "quote_39.png"
+          "quote_39.png",
+          "quote_41.png"
         ]
       }
     ],
@@ -5980,22 +5981,10 @@
     ]
   ],
   "selfClankCooldown": [],
-  "pendingReviews": [
-    [
-      "860083mxg7caqd",
-      {
-        "submitterId": "1254388539890860083",
-        "fileName": "1254388539890860083__image__quote_1580223890029027501.png",
-        "rawName": "quote_1580223890029027501.png",
-        "mediaKind": "image",
-        "guildId": "1048053656035020911",
-        "destFolder": null
-      }
-    ]
-  ],
+  "pendingReviews": [],
   "quoteGuildConfigs": [],
   "uploadCounters": {
-    "quote": 40,
+    "quote": 41,
     "eardestroyer": 0,
     "eyebleacher": 0
   },

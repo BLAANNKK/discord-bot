@@ -182,9 +182,9 @@
       "1515972755424673902",
       {
         "guildId": "1048053656035020911",
-        "count": 50,
-        "lastUserId": "922582069979275325",
-        "highScore": 50
+        "count": 51,
+        "lastUserId": "1528529543923499039",
+        "highScore": 51
       }
     ]
   ],
@@ -283,7 +283,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 791,
+        "xp": 814,
         "level": 10,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -811,7 +811,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 128,
+        "xp": 134,
         "level": 3,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -1610,7 +1610,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 44,
+        "xp": 68,
         "level": 4,
         "lastWorkTime": 0,
         "lastBegTime": 0,

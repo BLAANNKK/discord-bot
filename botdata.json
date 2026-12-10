@@ -248,7 +248,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 661,
+        "xp": 673,
         "level": 11,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -573,7 +573,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 10,
+        "xp": 22,
         "level": 5,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -1029,7 +1029,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 289,
+        "xp": 299,
         "level": 8,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -5707,6 +5707,30 @@
         "forceMarried": false,
         "uploadedImages": []
       }
+    ],
+    [
+      "1384176272342777896",
+      {
+        "username": "palteh",
+        "wins": 0,
+        "gamesPlayed": 0,
+        "coins": 0,
+        "dailyStreak": 0,
+        "bestStreak": 0,
+        "lastDailyDate": "",
+        "xp": 14,
+        "level": 1,
+        "lastWorkTime": 0,
+        "lastBegTime": 0,
+        "lastCrimeTime": 0,
+        "lastRobTime": 0,
+        "inventory": [],
+        "marriedTo": null,
+        "pendingProposal": null,
+        "imagesUploaded": 0,
+        "forceMarried": false,
+        "uploadedImages": []
+      }
     ]
   ],
   "activeEffects": [],
@@ -6220,7 +6244,19 @@
     ]
   ],
   "selfClankCooldown": [],
-  "pendingReviews": [],
+  "pendingReviews": [
+    [
+      "860083mxhykg7d",
+      {
+        "submitterId": "1254388539890860083",
+        "fileName": "1254388539890860083__image__IMG_1235.png",
+        "rawName": "IMG_1235.png",
+        "mediaKind": "image",
+        "guildId": "1048053656035020911",
+        "destFolder": null
+      }
+    ]
+  ],
   "quoteGuildConfigs": [],
   "uploadCounters": {
     "quote": 43,

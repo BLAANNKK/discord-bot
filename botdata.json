@@ -248,7 +248,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 418,
+        "xp": 433,
         "level": 11,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -283,7 +283,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 1076,
+        "xp": 1086,
         "level": 10,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -547,7 +547,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 972,
+        "xp": 985,
         "level": 8,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -571,7 +571,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 250,
+        "xp": 255,
         "level": 4,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -5681,7 +5681,7 @@
     [
       "1529301472309678288",
       {
-        "points": 1000,
+        "points": 1050,
         "name": "karakittymrrp"
       }
     ],
@@ -5811,6 +5811,13 @@
       {
         "day": "2026-12-01",
         "used": 500
+      }
+    ],
+    [
+      "760031383598530630",
+      {
+        "day": "2026-12-10",
+        "used": 50
       }
     ]
   ],

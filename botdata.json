@@ -248,7 +248,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 382,
+        "xp": 397,
         "level": 11,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -547,7 +547,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 957,
+        "xp": 972,
         "level": 8,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -5674,14 +5674,14 @@
     [
       "1254388539890860083",
       {
-        "points": -2050,
+        "points": -2550,
         "name": "b_l_a_n_n_n_k"
       }
     ],
     [
       "1529301472309678288",
       {
-        "points": 1100,
+        "points": 1000,
         "name": "karakittymrrp"
       }
     ],
@@ -5795,7 +5795,7 @@
     [
       "1529301472309678288",
       {
-        "day": "2026-12-06",
+        "day": "2026-12-10",
         "used": 500
       }
     ],

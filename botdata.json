@@ -248,7 +248,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 433,
+        "xp": 446,
         "level": 11,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -257,7 +257,7 @@
         "inventory": [],
         "marriedTo": null,
         "pendingProposal": null,
-        "imagesUploaded": 10,
+        "imagesUploaded": 12,
         "forceMarried": false,
         "uploadedImages": [
           "quote_19.png",
@@ -269,7 +269,9 @@
           "quote_33.png",
           "quote_38.png",
           "quote_39.png",
-          "quote_41.png"
+          "quote_41.png",
+          "quote_42.png",
+          "quote_43.png"
         ]
       }
     ],
@@ -763,7 +765,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 253,
+        "xp": 261,
         "level": 5,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -787,7 +789,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 325,
+        "xp": 339,
         "level": 4,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -1171,7 +1173,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 511,
+        "xp": 523,
         "level": 9,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -5754,6 +5756,13 @@
         "points": 50,
         "name": "royalvmusic"
       }
+    ],
+    [
+      "798302611287179264",
+      {
+        "points": 100,
+        "name": "diovanniorsomething"
+      }
     ]
   ],
   "kittyDaily": [
@@ -5818,6 +5827,13 @@
       {
         "day": "2026-12-10",
         "used": 50
+      }
+    ],
+    [
+      "1251159168157483118",
+      {
+        "day": "2026-12-10",
+        "used": 100
       }
     ]
   ],
@@ -6132,22 +6148,10 @@
     ]
   ],
   "selfClankCooldown": [],
-  "pendingReviews": [
-    [
-      "860083mxhp1msb",
-      {
-        "submitterId": "1254388539890860083",
-        "fileName": "1254388539890860083__image__IMG_1230.png",
-        "rawName": "IMG_1230.png",
-        "mediaKind": "image",
-        "guildId": "1048053656035020911",
-        "destFolder": null
-      }
-    ]
-  ],
+  "pendingReviews": [],
   "quoteGuildConfigs": [],
   "uploadCounters": {
-    "quote": 41,
+    "quote": 43,
     "eardestroyer": 0,
     "eyebleacher": 0
   },

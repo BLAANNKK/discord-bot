@@ -5880,14 +5880,7 @@
     ]
   ],
   "activeEffects": [],
-  "reminders": [
-    {
-      "userId": "363149593787105291",
-      "channelId": "1049469466314022914",
-      "time": 1796994452814,
-      "message": "Check <#1517219624616202330> to whitelist a Bedrock player"
-    }
-  ],
+  "reminders": [],
   "scheduledMessages": [],
   "inviteComps": [],
   "premieres": [],
@@ -6559,7 +6552,7 @@
         ],
         "intervalMinutes": 15,
         "locked": true,
-        "lastUpdate": 1796993671967
+        "lastUpdate": 1796994571989
       }
     ]
   ],

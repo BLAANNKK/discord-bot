@@ -182,9 +182,9 @@
       "1515972755424673902",
       {
         "guildId": "1048053656035020911",
-        "count": 65,
-        "lastUserId": "656996665332465704",
-        "highScore": 65
+        "count": 66,
+        "lastUserId": "922582069979275325",
+        "highScore": 66
       }
     ]
   ],
@@ -1710,7 +1710,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 50,
+        "xp": 65,
         "level": 3,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -6600,7 +6600,7 @@
         ],
         "intervalMinutes": 15,
         "locked": true,
-        "lastUpdate": 1797006291617
+        "lastUpdate": 1797007191655
       }
     ]
   ],

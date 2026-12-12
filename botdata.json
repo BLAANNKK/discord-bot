@@ -6537,7 +6537,19 @@
     ]
   ],
   "selfClankCooldown": [],
-  "pendingReviews": [],
+  "pendingReviews": [
+    [
+      "860083mxkvgcmi",
+      {
+        "submitterId": "1254388539890860083",
+        "fileName": "1254388539890860083__image__IMG_1260.png",
+        "rawName": "IMG_1260.png",
+        "mediaKind": "image",
+        "guildId": "1048053656035020911",
+        "destFolder": null
+      }
+    ]
+  ],
   "quoteGuildConfigs": [],
   "uploadCounters": {
     "quote": 48,

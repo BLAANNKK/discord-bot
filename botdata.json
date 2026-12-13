@@ -88,7 +88,7 @@
       "1048053656035020911",
       {
         "channelId": "1532454190947893599",
-        "message": "{user} just left the server"
+        "message": null
       }
     ]
   ],
@@ -292,7 +292,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 881,
+        "xp": 888,
         "level": 11,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -389,7 +389,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 719,
+        "xp": 728,
         "level": 7,
         "lastWorkTime": 0,
         "lastBegTime": 0,

@@ -249,7 +249,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 771,
+        "xp": 783,
         "level": 12,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -1179,7 +1179,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 49,
+        "xp": 58,
         "level": 10,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -1378,7 +1378,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 599,
+        "xp": 610,
         "level": 6,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -3562,7 +3562,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 14,
+        "xp": 22,
         "level": 3,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -6689,6 +6689,17 @@
         "submitterId": "1254388539890860083",
         "fileName": "1254388539890860083__image__IMG_1267.png",
         "rawName": "IMG_1267.png",
+        "mediaKind": "image",
+        "guildId": "1048053656035020911",
+        "destFolder": null
+      }
+    ],
+    [
+      "678288mxlnb1fa",
+      {
+        "submitterId": "1529301472309678288",
+        "fileName": "1529301472309678288__image__bb20004c_677e_440a_a89e_7b62b2a8732f.png",
+        "rawName": "bb20004c_677e_440a_a89e_7b62b2a8732f.png",
         "mediaKind": "image",
         "guildId": "1048053656035020911",
         "destFolder": null

@@ -773,7 +773,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 4,
+        "xp": 18,
         "level": 6,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -1429,7 +1429,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 34,
+        "xp": 46,
         "level": 5,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -6991,7 +6991,7 @@
         ],
         "intervalMinutes": 15,
         "locked": true,
-        "lastUpdate": 1797220729515
+        "lastUpdate": 1797221629540
       }
     ]
   ],

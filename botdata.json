@@ -221,7 +221,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 105,
+        "xp": 113,
         "level": 5,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -6689,7 +6689,22 @@
     "969280648667889764",
     "690219723472109616"
   ],
-  "quoteVotes": [],
+  "quoteVotes": [
+    [
+      "quote_13.png",
+      {
+        "up": 1,
+        "down": 0
+      }
+    ],
+    [
+      "quote_47.png",
+      {
+        "up": 1,
+        "down": 0
+      }
+    ]
+  ],
   "quoteVoteMessages": [
     [
       "1578859326326575198",
@@ -6729,7 +6744,15 @@
     ]
   ],
   "favoritedQuotes": [],
-  "userVoteStats": [],
+  "userVoteStats": [
+    [
+      "1391972162285604966",
+      {
+        "up": 2,
+        "down": 0
+      }
+    ]
+  ],
   "userFlagStats": [
     [
       "969280648667889764",
@@ -7040,5 +7063,24 @@
       ]
     ]
   ],
-  "quoteUserVotes": []
+  "quoteUserVotes": [
+    [
+      "quote_13.png",
+      [
+        [
+          "1391972162285604966",
+          "up"
+        ]
+      ]
+    ],
+    [
+      "quote_47.png",
+      [
+        [
+          "1391972162285604966",
+          "up"
+        ]
+      ]
+    ]
+  ]
 }

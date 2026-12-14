@@ -6718,6 +6718,14 @@
     [
       "1578929140688752640",
       "quote_14.jpg"
+    ],
+    [
+      "1582028985364250786",
+      "quote_47.png"
+    ],
+    [
+      "1582029008592175257",
+      "quote_13.png"
     ]
   ],
   "favoritedQuotes": [],
@@ -6817,6 +6825,28 @@
         "voters": [],
         "guildId": "1048053656035020911",
         "channelId": "1503045026866004071",
+        "sentToDeleter": false,
+        "type": "quote"
+      }
+    ],
+    [
+      "1582028985364250786",
+      {
+        "filename": "quote_47.png",
+        "voters": [],
+        "guildId": "1048053656035020911",
+        "channelId": "1477294439180537980",
+        "sentToDeleter": false,
+        "type": "quote"
+      }
+    ],
+    [
+      "1582029008592175257",
+      {
+        "filename": "quote_13.png",
+        "voters": [],
+        "guildId": "1048053656035020911",
+        "channelId": "1477294439180537980",
         "sentToDeleter": false,
         "type": "quote"
       }

@@ -189,7 +189,15 @@
     ]
   ],
   "userInstalls": [],
-  "featureBlacklist": [],
+  "featureBlacklist": [
+    [
+      "1380660025051189278",
+      [
+        "all"
+      ],
+      false
+    ]
+  ],
   "tempOwnerGrants": [
     [
       "1391972162285604966",
@@ -1181,7 +1189,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 303,
+        "xp": 312,
         "level": 10,
         "lastWorkTime": 0,
         "lastBegTime": 0,

@@ -292,7 +292,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 1444,
+        "xp": 1462,
         "level": 11,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -461,7 +461,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 34,
+        "xp": 46,
         "level": 1,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -1621,8 +1621,8 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 398,
-        "level": 4,
+        "xp": 16,
+        "level": 5,
         "lastWorkTime": 0,
         "lastBegTime": 0,
         "lastCrimeTime": 0,
@@ -1630,9 +1630,11 @@
         "inventory": [],
         "marriedTo": null,
         "pendingProposal": null,
-        "imagesUploaded": 0,
+        "imagesUploaded": 1,
         "forceMarried": false,
-        "uploadedImages": []
+        "uploadedImages": [
+          "quote_53.png"
+        ]
       }
     ],
     [
@@ -6837,9 +6839,20 @@
     [
       "1582029008592175257",
       "quote_13.png"
+    ],
+    [
+      "1582218880556732416",
+      "quote_18.png"
     ]
   ],
-  "favoritedQuotes": [],
+  "favoritedQuotes": [
+    [
+      "969280648667889764",
+      [
+        "quote_18.png"
+      ]
+    ]
+  ],
   "userVoteStats": [
     [
       "1391972162285604966",
@@ -6969,6 +6982,17 @@
         "sentToDeleter": false,
         "type": "quote"
       }
+    ],
+    [
+      "1582218880556732416",
+      {
+        "filename": "quote_18.png",
+        "voters": [],
+        "guildId": "1048053656035020911",
+        "channelId": "1578121713718403224",
+        "sentToDeleter": false,
+        "type": "quote"
+      }
     ]
   ],
   "selfClankUsers": [
@@ -6981,7 +7005,7 @@
   "pendingReviews": [],
   "quoteGuildConfigs": [],
   "uploadCounters": {
-    "quote": 52,
+    "quote": 53,
     "eardestroyer": 0,
     "eyebleacher": 0
   },

@@ -7093,7 +7093,19 @@
     ]
   ],
   "selfClankCooldown": [],
-  "pendingReviews": [],
+  "pendingReviews": [
+    [
+      "860083mxpz94r0",
+      {
+        "submitterId": "1254388539890860083",
+        "fileName": "1254388539890860083__image__Screenshot_2026_12_16_131759.png",
+        "rawName": "Screenshot_2026_12_16_131759.png",
+        "mediaKind": "image",
+        "guildId": "1048053656035020911",
+        "destFolder": null
+      }
+    ]
+  ],
   "quoteGuildConfigs": [],
   "uploadCounters": {
     "quote": 53,
@@ -7255,7 +7267,7 @@
         ],
         "intervalMinutes": 15,
         "locked": true,
-        "lastUpdate": 1797415383118
+        "lastUpdate": 1797416283127
       }
     ]
   ],

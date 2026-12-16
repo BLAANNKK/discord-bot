@@ -6851,6 +6851,18 @@
     [
       "1582218880556732416",
       "quote_18.png"
+    ],
+    [
+      "1582594690849574952",
+      "quote_42.png"
+    ],
+    [
+      "1582594716581498963",
+      "quote_52.png"
+    ],
+    [
+      "1582594730221502579",
+      "quote_44.png"
     ]
   ],
   "favoritedQuotes": [
@@ -6998,6 +7010,39 @@
         "voters": [],
         "guildId": "1048053656035020911",
         "channelId": "1578121713718403224",
+        "sentToDeleter": false,
+        "type": "quote"
+      }
+    ],
+    [
+      "1582594690849574952",
+      {
+        "filename": "quote_42.png",
+        "voters": [],
+        "guildId": "1548020978242682970",
+        "channelId": "1548041349767368795",
+        "sentToDeleter": false,
+        "type": "quote"
+      }
+    ],
+    [
+      "1582594716581498963",
+      {
+        "filename": "quote_52.png",
+        "voters": [],
+        "guildId": "1548020978242682970",
+        "channelId": "1548041349767368795",
+        "sentToDeleter": false,
+        "type": "quote"
+      }
+    ],
+    [
+      "1582594730221502579",
+      {
+        "filename": "quote_44.png",
+        "voters": [],
+        "guildId": "1548020978242682970",
+        "channelId": "1548041349767368795",
         "sentToDeleter": false,
         "type": "quote"
       }

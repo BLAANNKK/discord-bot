@@ -1189,7 +1189,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 392,
+        "xp": 405,
         "level": 10,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -6449,7 +6449,14 @@
     ]
   ],
   "activeEffects": [],
-  "reminders": [],
+  "reminders": [
+    {
+      "userId": "1529301472309678288",
+      "channelId": "1048055007712387162",
+      "time": 1797436375304,
+      "message": "foods done u big fat kara noob"
+    }
+  ],
   "scheduledMessages": [],
   "inviteComps": [],
   "premieres": [],

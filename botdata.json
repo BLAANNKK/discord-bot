@@ -182,9 +182,9 @@
       "1515972755424673902",
       {
         "guildId": "1048053656035020911",
-        "count": 129,
-        "lastUserId": "656996665332465704",
-        "highScore": 129
+        "count": 130,
+        "lastUserId": "1528529543923499039",
+        "highScore": 130
       }
     ]
   ],
@@ -257,7 +257,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 1643,
+        "xp": 1648,
         "level": 12,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -829,7 +829,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 57,
+        "xp": 69,
         "level": 4,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -1189,7 +1189,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 489,
+        "xp": 506,
         "level": 10,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -6446,6 +6446,30 @@
         "forceMarried": false,
         "uploadedImages": []
       }
+    ],
+    [
+      "1496233906981179586",
+      {
+        "username": "stringerstwin",
+        "wins": 0,
+        "gamesPlayed": 0,
+        "coins": 0,
+        "dailyStreak": 0,
+        "bestStreak": 0,
+        "lastDailyDate": "",
+        "xp": 5,
+        "level": 1,
+        "lastWorkTime": 0,
+        "lastBegTime": 0,
+        "lastCrimeTime": 0,
+        "lastRobTime": 0,
+        "inventory": [],
+        "marriedTo": null,
+        "pendingProposal": null,
+        "imagesUploaded": 0,
+        "forceMarried": false,
+        "uploadedImages": []
+      }
     ]
   ],
   "activeEffects": [],
@@ -7278,7 +7302,7 @@
         ],
         "intervalMinutes": 15,
         "locked": true,
-        "lastUpdate": 1797466733172
+        "lastUpdate": 1797467633179
       }
     ]
   ],

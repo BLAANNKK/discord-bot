@@ -257,7 +257,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 989,
+        "xp": 1013,
         "level": 13,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -266,7 +266,7 @@
         "inventory": [],
         "marriedTo": null,
         "pendingProposal": null,
-        "imagesUploaded": 18,
+        "imagesUploaded": 20,
         "forceMarried": false,
         "uploadedImages": [
           "quote_19.png",
@@ -286,7 +286,9 @@
           "quote_47.png",
           "quote_49.png",
           "quote_50.png",
-          "quote_52.png"
+          "quote_52.png",
+          "quote_54.png",
+          "quote_55.png"
         ]
       }
     ],
@@ -300,7 +302,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 1664,
+        "xp": 1674,
         "level": 11,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -397,7 +399,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 96,
+        "xp": 104,
         "level": 8,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -1189,7 +1191,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 1129,
+        "xp": 1156,
         "level": 10,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -6841,7 +6843,7 @@
         "dailyStreak": 0,
         "bestStreak": 0,
         "lastDailyDate": "",
-        "xp": 24,
+        "xp": 36,
         "level": 1,
         "lastWorkTime": 0,
         "lastBegTime": 0,
@@ -7501,33 +7503,10 @@
     ]
   ],
   "selfClankCooldown": [],
-  "pendingReviews": [
-    [
-      "860083mxpz94r0",
-      {
-        "submitterId": "1254388539890860083",
-        "fileName": "1254388539890860083__image__Screenshot_2026_12_16_131759.png",
-        "rawName": "Screenshot_2026_12_16_131759.png",
-        "mediaKind": "image",
-        "guildId": "1048053656035020911",
-        "destFolder": null
-      }
-    ],
-    [
-      "860083mxqqfgeq",
-      {
-        "submitterId": "1254388539890860083",
-        "fileName": "1254388539890860083__image__Screenshot_2026_12_17_015556.png",
-        "rawName": "Screenshot_2026_12_17_015556.png",
-        "mediaKind": "image",
-        "guildId": "1048053656035020911",
-        "destFolder": null
-      }
-    ]
-  ],
+  "pendingReviews": [],
   "quoteGuildConfigs": [],
   "uploadCounters": {
-    "quote": 53,
+    "quote": 55,
     "eardestroyer": 0,
     "eyebleacher": 0
   },
